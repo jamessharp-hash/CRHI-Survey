@@ -74,11 +74,15 @@ function setupSurveySheets() {
     sheet.setFrozenRows(1);
   });
 
-  SpreadsheetApp.getUi().alert(
-    '✅ Survey sheets set up!\n\nadult_responses\nparent_responses\nneighbors_responses\n\n' +
-    'Headers are now aligned with the survey form.\n' +
-    'Delete any old test rows (rows 2+) before going live.'
-  );
+  try {
+    SpreadsheetApp.getUi().alert(
+      '✅ Survey sheets set up!\n\nadult_responses\nparent_responses\nneighbors_responses\n\n' +
+      'Headers are now aligned with the survey form.\n' +
+      'Delete any old test rows (rows 2+) before going live.'
+    );
+  } catch (e) {
+    Logger.log('Survey sheets set up (no UI context to show alert).');
+  }
 }
 
 // ── Web App Entry Point ──────────────────────────────────────
@@ -647,18 +651,22 @@ function setupDashboard() {
   dash.setRowHeight(1, 48);
   dash.setColumnWidth(4, 400); // wide comment column
 
-  SpreadsheetApp.getUi().alert(
-    '✅ Dashboard created with charts!\n\n' +
-    'Sections included:\n' +
-    '• Response volume\n' +
-    '• Satisfaction scores + conditional formatting\n' +
-    '• Key outcomes\n' +
-    '• Distance & time saved\n' +
-    '• Payer mix\n' +
-    '• Monthly trend (last 6 months)\n' +
-    '• Headline % metrics for grant reporting\n' +
-    '• 10 most recent comments\n' +
-    '• 4 embedded charts\n\n' +
-    'Everything updates automatically as new responses arrive.'
-  );
+  try {
+    SpreadsheetApp.getUi().alert(
+      '✅ Dashboard created with charts!\n\n' +
+      'Sections included:\n' +
+      '• Response volume\n' +
+      '• Satisfaction scores + conditional formatting\n' +
+      '• Key outcomes\n' +
+      '• Distance & time saved\n' +
+      '• Payer mix\n' +
+      '• Monthly trend (last 6 months)\n' +
+      '• Headline % metrics for grant reporting\n' +
+      '• 10 most recent comments\n' +
+      '• 4 embedded charts\n\n' +
+      'Everything updates automatically as new responses arrive.'
+    );
+  } catch (e) {
+    Logger.log('Dashboard created (no UI context to show alert).');
+  }
 }
