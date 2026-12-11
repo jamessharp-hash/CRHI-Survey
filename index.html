@@ -16,6 +16,7 @@
   --text-muted: #6b7280;
   --border: #d1d5db;
   --border-focus: #118CB0;
+  --hes-blue-text: #0B6F8C; /* darker brand blue: 5.7:1 on white, for text and white-on-blue */
   --bg: #ffffff;
   --bg-secondary: #f9fafb;
   --radius: 8px;
@@ -28,12 +29,12 @@ h1, h2, h3, h4, .section-title, .page-title, .tab-title, .survey-title { font-fa
 
 .site-header { background: white; border-bottom: 3px solid var(--hes-blue); padding: 1rem 1.5rem; margin-bottom: 1.5rem; border-radius: var(--radius) var(--radius) 0 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
 .logo { font-size: 22px; font-weight: 600; color: var(--hes-dark); letter-spacing: -0.3px; }
-.logo span { color: var(--hes-blue); }
+.logo span { color: var(--hes-blue-text); }
 .site-header p { font-size: 13px; color: var(--text-muted); }
 
 .tab-bar { display: flex; background: white; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); margin-bottom: 1.5rem; }
 .tab-btn { flex: 1; padding: 11px 8px; font-size: 13px; font-weight: 500; color: var(--text-muted); background: none; border: none; cursor: pointer; border-bottom: 2px solid transparent; transition: all 0.15s; font-family: inherit; }
-.tab-btn.active { color: var(--hes-blue); border-bottom-color: var(--hes-blue); background: #f0f9ff; }
+.tab-btn.active { color: var(--hes-blue-text); border-bottom-color: var(--hes-blue-text); background: #f0f9ff; }
 .tab-btn:hover:not(.active) { background: var(--bg-secondary); }
 
 .survey-card { background: white; border-radius: var(--radius); border: 1px solid var(--border); padding: 1.5rem; }
@@ -41,66 +42,66 @@ h1, h2, h3, h4, .section-title, .page-title, .tab-title, .survey-title { font-fa
 .privacy-bar { background: #eff6ff; border-left: 3px solid var(--hes-blue); padding: 10px 14px; font-size: 13px; color: #1e40af; border-radius: 0 var(--radius) var(--radius) 0; margin-bottom: 1.5rem; line-height: 1.5; }
 .privacy-bar strong { color: #1e3a8a; }
 
-.sec-head { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--hes-blue); padding: 5px 0 8px; border-bottom: 1px solid #e5e7eb; margin: 1.5rem 0 1rem; }
+.sec-head { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--hes-blue-text); padding: 5px 0 8px; border-bottom: 1px solid #e5e7eb; margin: 1.5rem 0 1rem; }
 
 .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 1rem; }
 @media (max-width: 480px) { .field-grid { grid-template-columns: 1fr; } }
 .field-item { display: flex; flex-direction: column; gap: 4px; }
 .field-item label { font-size: 12px; color: var(--text-muted); }
-.field-item label .req { color: var(--hes-blue); font-weight: 600; }
-.field-item label .opt { color: #9ca3af; font-size: 11px; }
+.field-item label .req { color: var(--hes-blue-text); font-weight: 600; }
+.field-item label .opt { color: #6b7280; font-size: 11px; }
 .field-item input[type="text"], .field-item input[type="date"] { border: none; border-bottom: 1.5px solid var(--border); border-radius: 0; padding: 6px 2px; font-size: 14px; background: transparent; color: var(--text); outline: none; width: 100%; font-family: inherit; }
-.field-item input[type="text"]:focus, .field-item input[type="date"]:focus { border-bottom-color: var(--hes-blue); }
+.field-item input[type="text"]:focus, .field-item input[type="date"]:focus { border-bottom-color: var(--hes-blue-text); }
 .field-item input.req-field { border-bottom: 2px solid var(--hes-blue); }
 
 .q-block { margin-bottom: 1.25rem; }
 .q-label { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 0.6rem; line-height: 1.4; }
-.q-num { color: var(--hes-blue); }
+.q-num { color: var(--hes-blue-text); }
 
 .scale-wrap { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; margin-top: 0.5rem; }
 @media (max-width: 480px) { .scale-wrap { grid-template-columns: repeat(3, 1fr); } }
-.scale-opt { display: flex; flex-direction: column; align-items: center; gap: 5px; cursor: pointer; }
-.scale-opt input[type="radio"] { display: none; }
+.scale-opt { position: relative; display: flex; flex-direction: column; align-items: center; gap: 5px; cursor: pointer; }
+.scale-opt input[type="radio"] { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; overflow: hidden; clip: rect(0 0 0 0); /* visually hidden but keyboard + screen-reader reachable */ }
 .scale-box { width: 100%; padding: 10px 4px; border: 1.5px solid var(--border); border-radius: var(--radius); text-align: center; font-size: 13px; transition: all 0.12s; background: white; }
-.scale-opt:hover .scale-box { border-color: var(--hes-blue); background: #f0f9ff; }
-.scale-opt input:checked + .scale-box { background: var(--hes-blue); border-color: var(--hes-blue); color: white; }
+.scale-opt:hover .scale-box { border-color: var(--hes-blue-text); background: #f0f9ff; }
+.scale-opt input:checked + .scale-box { background: var(--hes-blue-text); border-color: var(--hes-blue-text); color: white; }
 .scale-lbl { font-size: 10px; color: var(--text-muted); text-align: center; line-height: 1.2; }
 
 .yn-row { display: flex; gap: 12px; margin-top: 0.4rem; flex-wrap: wrap; }
-.yn-opt { display: flex; align-items: center; gap: 7px; cursor: pointer; font-size: 14px; user-select: none; }
-.yn-opt input[type="radio"] { display: none; }
+.yn-opt { position: relative; display: flex; align-items: center; gap: 7px; cursor: pointer; font-size: 14px; user-select: none; }
+.yn-opt input[type="radio"] { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; overflow: hidden; clip: rect(0 0 0 0); /* visually hidden but keyboard + screen-reader reachable */ }
 .yn-box { width: 22px; height: 22px; border: 1.5px solid var(--border); border-radius: 5px; display: flex; align-items: center; justify-content: center; font-size: 13px; transition: all 0.12s; background: white; }
-.yn-opt:hover .yn-box { border-color: var(--hes-blue); }
-.yn-opt input:checked + .yn-box { background: var(--hes-blue); border-color: var(--hes-blue); color: white; }
+.yn-opt:hover .yn-box { border-color: var(--hes-blue-text); }
+.yn-opt input:checked + .yn-box { background: var(--hes-blue-text); border-color: var(--hes-blue-text); color: white; }
 .yn-opt input:checked + .yn-box::after { content: "✓"; }
 
 .chk-grid { display: grid; gap: 5px; margin-top: 0.4rem; }
 .chk-grid-2 { grid-template-columns: 1fr 1fr; }
 .chk-grid-3 { grid-template-columns: 1fr 1fr 1fr; }
 @media (max-width: 520px) { .chk-grid-2, .chk-grid-3 { grid-template-columns: 1fr; } }
-.chk-opt { display: flex; align-items: center; gap: 7px; cursor: pointer; font-size: 13px; padding: 5px 6px; border-radius: 5px; transition: background 0.1s; user-select: none; }
+.chk-opt { position: relative; display: flex; align-items: center; gap: 7px; cursor: pointer; font-size: 13px; padding: 5px 6px; border-radius: 5px; transition: background 0.1s; user-select: none; }
 .chk-opt:hover { background: var(--bg-secondary); }
-.chk-opt input[type="radio"], .chk-opt input[type="checkbox"] { display: none; }
+.chk-opt input[type="radio"], .chk-opt input[type="checkbox"] { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; overflow: hidden; clip: rect(0 0 0 0); /* visually hidden but keyboard + screen-reader reachable */ }
 .chk-box { width: 17px; height: 17px; min-width: 17px; border: 1.5px solid var(--border); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 11px; background: white; transition: all 0.12s; }
-.chk-opt:hover .chk-box { border-color: var(--hes-blue); }
-.chk-opt input:checked + .chk-box { background: var(--hes-blue); border-color: var(--hes-blue); color: white; }
+.chk-opt:hover .chk-box { border-color: var(--hes-blue-text); }
+.chk-opt input:checked + .chk-box { background: var(--hes-blue-text); border-color: var(--hes-blue-text); color: white; }
 .chk-opt input:checked + .chk-box::after { content: "✓"; }
 
 .inline-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 0.4rem; }
-.inline-opt { display: flex; align-items: center; gap: 6px; cursor: pointer; font-size: 13px; user-select: none; }
-.inline-opt input[type="radio"] { display: none; }
-.inline-opt input:checked + .chk-box { background: var(--hes-blue); border-color: var(--hes-blue); color: white; }
+.inline-opt { position: relative; display: flex; align-items: center; gap: 6px; cursor: pointer; font-size: 13px; user-select: none; }
+.inline-opt input[type="radio"] { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; overflow: hidden; clip: rect(0 0 0 0); /* visually hidden but keyboard + screen-reader reachable */ }
+.inline-opt input:checked + .chk-box { background: var(--hes-blue-text); border-color: var(--hes-blue-text); color: white; }
 .inline-opt input:checked + .chk-box::after { content: "✓"; }
 
 .banded { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 0.4rem; }
 
 .write-in { border: none; border-bottom: 1px solid var(--border); background: transparent; font-size: 13px; color: var(--text); outline: none; padding: 1px 0; font-family: inherit; }
-.write-in:focus { border-bottom-color: var(--hes-blue); }
+.write-in:focus { border-bottom-color: var(--hes-blue-text); }
 
 textarea.comments-box { width: 100%; min-height: 80px; border: 1.5px solid var(--border); border-radius: var(--radius); padding: 9px 11px; font-size: 14px; font-family: inherit; color: var(--text); background: white; resize: vertical; outline: none; margin-top: 0.4rem; }
-textarea.comments-box:focus { border-color: var(--hes-blue); }
+textarea.comments-box:focus { border-color: var(--hes-blue-text); }
 
-.submit-btn { display: block; width: 100%; padding: 13px; background: var(--hes-blue); color: white; border: none; border-radius: var(--radius); font-size: 15px; font-weight: 600; cursor: pointer; margin-top: 2rem; transition: opacity 0.15s; font-family: inherit; }
+.submit-btn { display: block; width: 100%; padding: 13px; background: var(--hes-blue-text); color: white; border: none; border-radius: var(--radius); font-size: 15px; font-weight: 600; cursor: pointer; margin-top: 2rem; transition: opacity 0.15s; font-family: inherit; }
 .submit-btn:hover { opacity: 0.87; }
 .submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
@@ -193,7 +194,7 @@ pre.sql { font-family: 'Courier New', monospace; font-size: 11.5px; background: 
   font-family: inherit;
 }
 .option-card:hover {
-  border-color: var(--hes-blue);
+  border-color: var(--hes-blue-text);
   box-shadow: 0 2px 12px rgba(17,140,176,0.12);
   background: #f0f9ff;
 }
@@ -228,7 +229,7 @@ pre.sql { font-family: 'Courier New', monospace; font-size: 11.5px; background: 
 }
 .card-arrow {
   margin-left: auto;
-  color: var(--hes-blue);
+  color: var(--hes-blue-text);
   font-size: 1.2rem;
   flex-shrink: 0;
   opacity: 0.6;
@@ -240,6 +241,13 @@ pre.sql { font-family: 'Courier New', monospace; font-size: 11.5px; background: 
 }
 /* ─── END LANDING PAGE ──────────────────────────────────────── */
 
+
+/* Accessibility: visible keyboard focus (WCAG 2.4.7) */
+.scale-opt input:focus-visible + .scale-box,
+.yn-opt input:focus-visible + .yn-box,
+.chk-opt input:focus-visible + .chk-box,
+.inline-opt input:focus-visible + .chk-box { outline: 3px solid var(--hes-blue-text); outline-offset: 2px; }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px solid var(--hes-blue-text); outline-offset: 2px; }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -302,9 +310,9 @@ pre.sql { font-family: 'Courier New', monospace; font-size: 11.5px; background: 
 </div>
 
 <div class="tab-bar">
-  <button class="tab-btn active" onclick="showTab('adult')">Adult survey</button>
-  <button class="tab-btn" onclick="showTab('parent')">Parent / guardian survey</button>
-  <button class="tab-btn" onclick="showTab('neighbors')">Health-e-Neighbors survey</button>
+  <button type="button" class="tab-btn active" aria-pressed="true" onclick="showTab('adult')">Adult survey</button>
+  <button type="button" class="tab-btn" aria-pressed="false" onclick="showTab('parent')">Parent / guardian survey</button>
+  <button type="button" class="tab-btn" aria-pressed="false" onclick="showTab('neighbors')">Health-e-Neighbors survey</button>
 </div>
 
 <!-- ═══════════════════════ ADULT SURVEY ═══════════════════════ -->
@@ -318,215 +326,215 @@ pre.sql { font-family: 'Courier New', monospace; font-size: 11.5px; background: 
 
     <div class="sec-head">About your visit</div>
     <div class="field-grid">
-      <div class="field-item"><label>Patient name <span class="opt">optional</span></label><input type="text" name="patient_name"></div>
-      <div class="field-item"><label>School / location <span class="req">*</span></label><input type="text" name="school" class="req-field" required></div>
-      <div class="field-item"><label>Date of visit <span class="opt">optional</span></label><input type="text" name="visit_date" placeholder="mm/dd/yyyy"></div>
-      <div class="field-item"><label>Zip code <span class="opt">optional</span></label><input type="text" name="zip_code"></div>
+      <div class="field-item"><label for="adult-patient_name">Patient name <span class="opt">optional</span></label><input id="adult-patient_name" type="text" name="patient_name"></div>
+      <div class="field-item"><label for="adult-school">School / location <span class="req">*</span></label><input id="adult-school" type="text" name="school" class="req-field" required></div>
+      <div class="field-item"><label for="adult-visit_date">Date of visit <span class="opt">optional</span></label><input id="adult-visit_date" type="text" name="visit_date" placeholder="mm/dd/yyyy"></div>
+      <div class="field-item"><label for="adult-zip_code">Zip code <span class="opt">optional</span></label><input id="adult-zip_code" type="text" name="zip_code"></div>
     </div>
     <div class="q-block">
-      <div class="q-label">Type of concern</div>
-      <div class="inline-row">
-        <label class="inline-opt"><input type="radio" name="concern_type" value="Illness"><span class="chk-box"></span> Illness</label>
-        <label class="inline-opt"><input type="radio" name="concern_type" value="Injury"><span class="chk-box"></span> Injury</label>
-        <label class="inline-opt"><input type="radio" name="concern_type" value="Behavioral Health"><span class="chk-box"></span> Behavioral Health</label>
-        <label class="inline-opt"><input type="radio" name="concern_type" value="Other"><span class="chk-box"></span> Other</label>
+      <div class="q-label" id="adult-q1-lbl">Type of concern</div>
+      <div class="inline-row" role="radiogroup" aria-labelledby="adult-q1-lbl">
+        <label class="inline-opt"><input type="radio" name="concern_type" value="Illness"><span class="chk-box" aria-hidden="true"></span> Illness</label>
+        <label class="inline-opt"><input type="radio" name="concern_type" value="Injury"><span class="chk-box" aria-hidden="true"></span> Injury</label>
+        <label class="inline-opt"><input type="radio" name="concern_type" value="Behavioral Health"><span class="chk-box" aria-hidden="true"></span> Behavioral Health</label>
+        <label class="inline-opt"><input type="radio" name="concern_type" value="Other"><span class="chk-box" aria-hidden="true"></span> Other</label>
       </div>
     </div>
     <div class="q-block">
-      <div class="q-label">Is this your first visit with Health-e-Schools?</div>
-      <div class="yn-row">
-        <label class="yn-opt"><input type="radio" name="first_visit" value="Yes"><span class="yn-box"></span> Yes</label>
-        <label class="yn-opt"><input type="radio" name="first_visit" value="No"><span class="yn-box"></span> No</label>
+      <div class="q-label" id="adult-q2-lbl">Is this your first visit with Health-e-Schools?</div>
+      <div class="yn-row" role="radiogroup" aria-labelledby="adult-q2-lbl">
+        <label class="yn-opt"><input type="radio" name="first_visit" value="Yes"><span class="yn-box" aria-hidden="true"></span> Yes</label>
+        <label class="yn-opt"><input type="radio" name="first_visit" value="No"><span class="yn-box" aria-hidden="true"></span> No</label>
       </div>
     </div>
 
     <div class="sec-head">Overall satisfaction</div>
     <div class="q-block">
-      <div class="q-label"><span class="q-num">1. </span>Overall, how satisfied were you with your telehealth visit?</div>
-      <div class="scale-wrap">
-        <label class="scale-opt"><input type="radio" name="q1" value="6"><div class="scale-box">☐</div><div class="scale-lbl">Very Satisfied</div></label>
-        <label class="scale-opt"><input type="radio" name="q1" value="5"><div class="scale-box">☐</div><div class="scale-lbl">Satisfied</div></label>
-        <label class="scale-opt"><input type="radio" name="q1" value="4"><div class="scale-box">☐</div><div class="scale-lbl">Somewhat Satisfied</div></label>
-        <label class="scale-opt"><input type="radio" name="q1" value="3"><div class="scale-box">☐</div><div class="scale-lbl">Somewhat Dissatisfied</div></label>
-        <label class="scale-opt"><input type="radio" name="q1" value="2"><div class="scale-box">☐</div><div class="scale-lbl">Dissatisfied</div></label>
-        <label class="scale-opt"><input type="radio" name="q1" value="1"><div class="scale-box">☐</div><div class="scale-lbl">Very Dissatisfied</div></label>
+      <div class="q-label" id="adult-q3-lbl"><span class="q-num">1. </span>Overall, how satisfied were you with your telehealth visit?</div>
+      <div class="scale-wrap" role="radiogroup" aria-labelledby="adult-q3-lbl">
+        <label class="scale-opt"><input type="radio" name="q1" value="6"><div class="scale-box" aria-hidden="true">☐</div><div class="scale-lbl">Very Satisfied</div></label>
+        <label class="scale-opt"><input type="radio" name="q1" value="5"><div class="scale-box" aria-hidden="true">☐</div><div class="scale-lbl">Satisfied</div></label>
+        <label class="scale-opt"><input type="radio" name="q1" value="4"><div class="scale-box" aria-hidden="true">☐</div><div class="scale-lbl">Somewhat Satisfied</div></label>
+        <label class="scale-opt"><input type="radio" name="q1" value="3"><div class="scale-box" aria-hidden="true">☐</div><div class="scale-lbl">Somewhat Dissatisfied</div></label>
+        <label class="scale-opt"><input type="radio" name="q1" value="2"><div class="scale-box" aria-hidden="true">☐</div><div class="scale-lbl">Dissatisfied</div></label>
+        <label class="scale-opt"><input type="radio" name="q1" value="1"><div class="scale-box" aria-hidden="true">☐</div><div class="scale-lbl">Very Dissatisfied</div></label>
       </div>
     </div>
     <div class="q-block">
-      <div class="q-label"><span class="q-num">2. </span>Did your visit resolve your health concern?</div>
-      <div class="yn-row">
-        <label class="yn-opt"><input type="radio" name="q2" value="Yes"><span class="yn-box"></span> Yes</label>
-        <label class="yn-opt"><input type="radio" name="q2" value="No"><span class="yn-box"></span> No</label>
+      <div class="q-label" id="adult-q4-lbl"><span class="q-num">2. </span>Did your visit resolve your health concern?</div>
+      <div class="yn-row" role="radiogroup" aria-labelledby="adult-q4-lbl">
+        <label class="yn-opt"><input type="radio" name="q2" value="Yes"><span class="yn-box" aria-hidden="true"></span> Yes</label>
+        <label class="yn-opt"><input type="radio" name="q2" value="No"><span class="yn-box" aria-hidden="true"></span> No</label>
       </div>
     </div>
     <div class="q-block">
-      <div class="q-label"><span class="q-num">3. </span>After your visit, did you seek additional care for the same concern?</div>
-      <div class="chk-grid chk-grid-2">
-        <label class="chk-opt"><input type="radio" name="q3" value="No - fully resolved"><span class="chk-box"></span> No — fully resolved</label>
-        <label class="chk-opt"><input type="radio" name="q3" value="Yes - Primary care"><span class="chk-box"></span> Yes — Primary care</label>
-        <label class="chk-opt"><input type="radio" name="q3" value="Yes - Urgent care"><span class="chk-box"></span> Yes — Urgent care</label>
-        <label class="chk-opt"><input type="radio" name="q3" value="Yes - Emergency room"><span class="chk-box"></span> Yes — Emergency room</label>
+      <div class="q-label" id="adult-q5-lbl"><span class="q-num">3. </span>After your visit, did you seek additional care for the same concern?</div>
+      <div class="chk-grid chk-grid-2" role="radiogroup" aria-labelledby="adult-q5-lbl">
+        <label class="chk-opt"><input type="radio" name="q3" value="No - fully resolved"><span class="chk-box" aria-hidden="true"></span> No — fully resolved</label>
+        <label class="chk-opt"><input type="radio" name="q3" value="Yes - Primary care"><span class="chk-box" aria-hidden="true"></span> Yes — Primary care</label>
+        <label class="chk-opt"><input type="radio" name="q3" value="Yes - Urgent care"><span class="chk-box" aria-hidden="true"></span> Yes — Urgent care</label>
+        <label class="chk-opt"><input type="radio" name="q3" value="Yes - Emergency room"><span class="chk-box" aria-hidden="true"></span> Yes — Emergency room</label>
       </div>
     </div>
     <div class="q-block">
-      <div class="q-label"><span class="q-num">4. </span>Would you recommend Health-e-Schools to a friend or family member?</div>
-      <div class="yn-row">
-        <label class="yn-opt"><input type="radio" name="q4" value="Yes"><span class="yn-box"></span> Yes</label>
-        <label class="yn-opt"><input type="radio" name="q4" value="No"><span class="yn-box"></span> No</label>
+      <div class="q-label" id="adult-q6-lbl"><span class="q-num">4. </span>Would you recommend Health-e-Schools to a friend or family member?</div>
+      <div class="yn-row" role="radiogroup" aria-labelledby="adult-q6-lbl">
+        <label class="yn-opt"><input type="radio" name="q4" value="Yes"><span class="yn-box" aria-hidden="true"></span> Yes</label>
+        <label class="yn-opt"><input type="radio" name="q4" value="No"><span class="yn-box" aria-hidden="true"></span> No</label>
       </div>
     </div>
     <div class="q-block">
-      <div class="q-label"><span class="q-num">5. </span>Do you feel Health-e-Schools benefits your school or workplace community?</div>
-      <div class="yn-row">
-        <label class="yn-opt"><input type="radio" name="q5" value="Yes"><span class="yn-box"></span> Yes</label>
-        <label class="yn-opt"><input type="radio" name="q5" value="No"><span class="yn-box"></span> No</label>
+      <div class="q-label" id="adult-q7-lbl"><span class="q-num">5. </span>Do you feel Health-e-Schools benefits your school or workplace community?</div>
+      <div class="yn-row" role="radiogroup" aria-labelledby="adult-q7-lbl">
+        <label class="yn-opt"><input type="radio" name="q5" value="Yes"><span class="yn-box" aria-hidden="true"></span> Yes</label>
+        <label class="yn-opt"><input type="radio" name="q5" value="No"><span class="yn-box" aria-hidden="true"></span> No</label>
       </div>
     </div>
     <div class="q-block">
-      <div class="q-label"><span class="q-num">6. </span>How would you rate quality of care compared to another healthcare facility?</div>
-      <div class="inline-row">
-        <label class="inline-opt"><input type="radio" name="q6" value="Better"><span class="chk-box"></span> Better</label>
-        <label class="inline-opt"><input type="radio" name="q6" value="About the same"><span class="chk-box"></span> About the same</label>
-        <label class="inline-opt"><input type="radio" name="q6" value="Not as good"><span class="chk-box"></span> Not as good</label>
+      <div class="q-label" id="adult-q8-lbl"><span class="q-num">6. </span>How would you rate quality of care compared to another healthcare facility?</div>
+      <div class="inline-row" role="radiogroup" aria-labelledby="adult-q8-lbl">
+        <label class="inline-opt"><input type="radio" name="q6" value="Better"><span class="chk-box" aria-hidden="true"></span> Better</label>
+        <label class="inline-opt"><input type="radio" name="q6" value="About the same"><span class="chk-box" aria-hidden="true"></span> About the same</label>
+        <label class="inline-opt"><input type="radio" name="q6" value="Not as good"><span class="chk-box" aria-hidden="true"></span> Not as good</label>
       </div>
     </div>
     <div class="q-block">
-      <div class="q-label"><span class="q-num">7. </span>Did you feel well-informed about the telehealth process before your visit?</div>
-      <div class="yn-row">
-        <label class="yn-opt"><input type="radio" name="q7" value="Yes"><span class="yn-box"></span> Yes</label>
-        <label class="yn-opt"><input type="radio" name="q7" value="No"><span class="yn-box"></span> No</label>
+      <div class="q-label" id="adult-q9-lbl"><span class="q-num">7. </span>Did you feel well-informed about the telehealth process before your visit?</div>
+      <div class="yn-row" role="radiogroup" aria-labelledby="adult-q9-lbl">
+        <label class="yn-opt"><input type="radio" name="q7" value="Yes"><span class="yn-box" aria-hidden="true"></span> Yes</label>
+        <label class="yn-opt"><input type="radio" name="q7" value="No"><span class="yn-box" aria-hidden="true"></span> No</label>
       </div>
     </div>
     <div class="q-block">
-      <div class="q-label"><span class="q-num">8. </span>Did you receive any follow-up communication after your visit?</div>
-      <div class="yn-row">
-        <label class="yn-opt"><input type="radio" name="q8" value="Yes"><span class="yn-box"></span> Yes</label>
-        <label class="yn-opt"><input type="radio" name="q8" value="No"><span class="yn-box"></span> No</label>
+      <div class="q-label" id="adult-q10-lbl"><span class="q-num">8. </span>Did you receive any follow-up communication after your visit?</div>
+      <div class="yn-row" role="radiogroup" aria-labelledby="adult-q10-lbl">
+        <label class="yn-opt"><input type="radio" name="q8" value="Yes"><span class="yn-box" aria-hidden="true"></span> Yes</label>
+        <label class="yn-opt"><input type="radio" name="q8" value="No"><span class="yn-box" aria-hidden="true"></span> No</label>
       </div>
     </div>
 
     <div class="sec-head">Convenience &amp; impact</div>
     <div class="q-block">
-      <div class="q-label"><span class="q-num">9. </span>Were you able to return to class or work after your visit?</div>
-      <div class="yn-row">
-        <label class="yn-opt"><input type="radio" name="q9" value="Yes"><span class="yn-box"></span> Yes</label>
-        <label class="yn-opt"><input type="radio" name="q9" value="No"><span class="yn-box"></span> No</label>
+      <div class="q-label" id="adult-q11-lbl"><span class="q-num">9. </span>Were you able to return to class or work after your visit?</div>
+      <div class="yn-row" role="radiogroup" aria-labelledby="adult-q11-lbl">
+        <label class="yn-opt"><input type="radio" name="q9" value="Yes"><span class="yn-box" aria-hidden="true"></span> Yes</label>
+        <label class="yn-opt"><input type="radio" name="q9" value="No"><span class="yn-box" aria-hidden="true"></span> No</label>
       </div>
     </div>
     <div class="q-block">
-      <div class="q-label"><span class="q-num">10. </span>Did your visit help you avoid missing school or work?</div>
-      <div class="yn-row">
-        <label class="yn-opt"><input type="radio" name="q10" value="Yes"><span class="yn-box"></span> Yes</label>
-        <label class="yn-opt"><input type="radio" name="q10" value="No"><span class="yn-box"></span> No</label>
+      <div class="q-label" id="adult-q12-lbl"><span class="q-num">10. </span>Did your visit help you avoid missing school or work?</div>
+      <div class="yn-row" role="radiogroup" aria-labelledby="adult-q12-lbl">
+        <label class="yn-opt"><input type="radio" name="q10" value="Yes"><span class="yn-box" aria-hidden="true"></span> Yes</label>
+        <label class="yn-opt"><input type="radio" name="q10" value="No"><span class="yn-box" aria-hidden="true"></span> No</label>
       </div>
     </div>
     <div class="q-block">
-      <div class="q-label"><span class="q-num">11. </span>How far would you have traveled for care without Health-e-Schools?</div>
-      <div class="banded">
-        <label class="chk-opt"><input type="radio" name="q11" value="Less than 10 miles"><span class="chk-box"></span> Less than 10 miles</label>
-        <label class="chk-opt"><input type="radio" name="q11" value="10-30 miles"><span class="chk-box"></span> 10–30 miles</label>
-        <label class="chk-opt"><input type="radio" name="q11" value="30-60 miles"><span class="chk-box"></span> 30–60 miles</label>
-        <label class="chk-opt"><input type="radio" name="q11" value="60+ miles"><span class="chk-box"></span> 60+ miles</label>
+      <div class="q-label" id="adult-q13-lbl"><span class="q-num">11. </span>How far would you have traveled for care without Health-e-Schools?</div>
+      <div class="banded" role="radiogroup" aria-labelledby="adult-q13-lbl">
+        <label class="chk-opt"><input type="radio" name="q11" value="Less than 10 miles"><span class="chk-box" aria-hidden="true"></span> Less than 10 miles</label>
+        <label class="chk-opt"><input type="radio" name="q11" value="10-30 miles"><span class="chk-box" aria-hidden="true"></span> 10–30 miles</label>
+        <label class="chk-opt"><input type="radio" name="q11" value="30-60 miles"><span class="chk-box" aria-hidden="true"></span> 30–60 miles</label>
+        <label class="chk-opt"><input type="radio" name="q11" value="60+ miles"><span class="chk-box" aria-hidden="true"></span> 60+ miles</label>
       </div>
     </div>
     <div class="q-block">
-      <div class="q-label"><span class="q-num">12. </span>How much time did Health-e-Schools save you?</div>
-      <div class="banded">
-        <label class="chk-opt"><input type="radio" name="q12" value="Less than 30 min"><span class="chk-box"></span> Less than 30 min</label>
-        <label class="chk-opt"><input type="radio" name="q12" value="30-60 min"><span class="chk-box"></span> 30–60 min</label>
-        <label class="chk-opt"><input type="radio" name="q12" value="1-2 hours"><span class="chk-box"></span> 1–2 hours</label>
-        <label class="chk-opt"><input type="radio" name="q12" value="More than 2 hours"><span class="chk-box"></span> More than 2 hours</label>
+      <div class="q-label" id="adult-q14-lbl"><span class="q-num">12. </span>How much time did Health-e-Schools save you?</div>
+      <div class="banded" role="radiogroup" aria-labelledby="adult-q14-lbl">
+        <label class="chk-opt"><input type="radio" name="q12" value="Less than 30 min"><span class="chk-box" aria-hidden="true"></span> Less than 30 min</label>
+        <label class="chk-opt"><input type="radio" name="q12" value="30-60 min"><span class="chk-box" aria-hidden="true"></span> 30–60 min</label>
+        <label class="chk-opt"><input type="radio" name="q12" value="1-2 hours"><span class="chk-box" aria-hidden="true"></span> 1–2 hours</label>
+        <label class="chk-opt"><input type="radio" name="q12" value="More than 2 hours"><span class="chk-box" aria-hidden="true"></span> More than 2 hours</label>
       </div>
     </div>
     <div class="q-block">
-      <div class="q-label"><span class="q-num">13. </span>If Health-e-Schools had not been available, what would you have done? (Check all that apply)</div>
-      <div class="chk-grid chk-grid-3">
-        <label class="chk-opt"><input type="checkbox" name="q13" value="Stayed home / waited"><span class="chk-box"></span> Stayed home / waited</label>
-        <label class="chk-opt"><input type="checkbox" name="q13" value="Gone to regular doctor"><span class="chk-box"></span> Gone to regular doctor</label>
-        <label class="chk-opt"><input type="checkbox" name="q13" value="Gone to urgent care"><span class="chk-box"></span> Gone to urgent care</label>
-        <label class="chk-opt"><input type="checkbox" name="q13" value="Gone to the ER"><span class="chk-box"></span> Gone to the ER</label>
-        <label class="chk-opt"><input type="checkbox" name="q13" value="Wouldn't seek care"><span class="chk-box"></span> Wouldn't seek care</label>
-        <label class="chk-opt"><input type="checkbox" name="q13_other" value="Other"><span class="chk-box"></span> Other: <input type="text" name="q13_other_text" class="write-in" style="width:90px;margin-left:5px;" placeholder=""></label>
+      <div class="q-label" id="adult-q15-lbl"><span class="q-num">13. </span>If Health-e-Schools had not been available, what would you have done? (Check all that apply)</div>
+      <div class="chk-grid chk-grid-3" role="group" aria-labelledby="adult-q15-lbl">
+        <label class="chk-opt"><input type="checkbox" name="q13" value="Stayed home / waited"><span class="chk-box" aria-hidden="true"></span> Stayed home / waited</label>
+        <label class="chk-opt"><input type="checkbox" name="q13" value="Gone to regular doctor"><span class="chk-box" aria-hidden="true"></span> Gone to regular doctor</label>
+        <label class="chk-opt"><input type="checkbox" name="q13" value="Gone to urgent care"><span class="chk-box" aria-hidden="true"></span> Gone to urgent care</label>
+        <label class="chk-opt"><input type="checkbox" name="q13" value="Gone to the ER"><span class="chk-box" aria-hidden="true"></span> Gone to the ER</label>
+        <label class="chk-opt"><input type="checkbox" name="q13" value="Wouldn't seek care"><span class="chk-box" aria-hidden="true"></span> Wouldn't seek care</label>
+        <label class="chk-opt"><input type="checkbox" name="q13_other" value="Other"><span class="chk-box" aria-hidden="true"></span> Other: <input type="text" name="q13_other_text" class="write-in" aria-label="Other, please specify" style="width:90px;margin-left:5px;" placeholder=""></label>
       </div>
     </div>
 
     <div class="sec-head">Healthcare background</div>
     <div class="q-block">
-      <div class="q-label"><span class="q-num">14. </span>Do you have a regular healthcare provider for routine visits?</div>
-      <div class="yn-row">
-        <label class="yn-opt"><input type="radio" name="q14" value="Yes"><span class="yn-box"></span> Yes</label>
-        <label class="yn-opt"><input type="radio" name="q14" value="No"><span class="yn-box"></span> No</label>
+      <div class="q-label" id="adult-q16-lbl"><span class="q-num">14. </span>Do you have a regular healthcare provider for routine visits?</div>
+      <div class="yn-row" role="radiogroup" aria-labelledby="adult-q16-lbl">
+        <label class="yn-opt"><input type="radio" name="q14" value="Yes"><span class="yn-box" aria-hidden="true"></span> Yes</label>
+        <label class="yn-opt"><input type="radio" name="q14" value="No"><span class="yn-box" aria-hidden="true"></span> No</label>
       </div>
     </div>
     <div class="q-block">
-      <div class="q-label"><span class="q-num">15. </span>How do you typically pay for medical services? (Check all that apply)</div>
-      <div class="chk-grid chk-grid-3">
-        <label class="chk-opt"><input type="checkbox" name="q15" value="Self-pay"><span class="chk-box"></span> Self-pay</label>
-        <label class="chk-opt"><input type="checkbox" name="q15" value="Private Insurance"><span class="chk-box"></span> Private Insurance</label>
-        <label class="chk-opt"><input type="checkbox" name="q15" value="Medicaid"><span class="chk-box"></span> Medicaid</label>
-        <label class="chk-opt"><input type="checkbox" name="q15" value="Medicare"><span class="chk-box"></span> Medicare</label>
-        <label class="chk-opt"><input type="checkbox" name="q15" value="Unable to pay"><span class="chk-box"></span> Unable to pay</label>
-        <label class="chk-opt"><input type="checkbox" name="q15_other" value="Other"><span class="chk-box"></span> Other: <input type="text" name="q15_other_text" class="write-in" style="width:90px;margin-left:5px;" placeholder=""></label>
+      <div class="q-label" id="adult-q17-lbl"><span class="q-num">15. </span>How do you typically pay for medical services? (Check all that apply)</div>
+      <div class="chk-grid chk-grid-3" role="group" aria-labelledby="adult-q17-lbl">
+        <label class="chk-opt"><input type="checkbox" name="q15" value="Self-pay"><span class="chk-box" aria-hidden="true"></span> Self-pay</label>
+        <label class="chk-opt"><input type="checkbox" name="q15" value="Private Insurance"><span class="chk-box" aria-hidden="true"></span> Private Insurance</label>
+        <label class="chk-opt"><input type="checkbox" name="q15" value="Medicaid"><span class="chk-box" aria-hidden="true"></span> Medicaid</label>
+        <label class="chk-opt"><input type="checkbox" name="q15" value="Medicare"><span class="chk-box" aria-hidden="true"></span> Medicare</label>
+        <label class="chk-opt"><input type="checkbox" name="q15" value="Unable to pay"><span class="chk-box" aria-hidden="true"></span> Unable to pay</label>
+        <label class="chk-opt"><input type="checkbox" name="q15_other" value="Other"><span class="chk-box" aria-hidden="true"></span> Other: <input type="text" name="q15_other_text" class="write-in" aria-label="Other, please specify" style="width:90px;margin-left:5px;" placeholder=""></label>
       </div>
     </div>
 
     <div class="sec-head">How did you hear about us?</div>
     <div class="q-block">
-      <div class="q-label"><span class="q-num">16. </span>Who referred you to Health-e-Schools? (Check all that apply)</div>
-      <div class="chk-grid chk-grid-3">
-        <label class="chk-opt"><input type="checkbox" name="q16" value="Myself / Self-referral"><span class="chk-box"></span> Myself / Self-referral</label>
-        <label class="chk-opt"><input type="checkbox" name="q16" value="School Nurse"><span class="chk-box"></span> School Nurse</label>
-        <label class="chk-opt"><input type="checkbox" name="q16_other" value="Other"><span class="chk-box"></span> Other: <input type="text" name="q16_other_text" class="write-in" style="width:90px;margin-left:5px;" placeholder=""></label>
-        <label class="chk-opt"><input type="checkbox" name="q16" value="Other school staff"><span class="chk-box"></span> Other school staff</label>
-        <label class="chk-opt"><input type="checkbox" name="q16" value="Doctor or provider"><span class="chk-box"></span> Doctor or provider</label>
+      <div class="q-label" id="adult-q18-lbl"><span class="q-num">16. </span>Who referred you to Health-e-Schools? (Check all that apply)</div>
+      <div class="chk-grid chk-grid-3" role="group" aria-labelledby="adult-q18-lbl">
+        <label class="chk-opt"><input type="checkbox" name="q16" value="Myself / Self-referral"><span class="chk-box" aria-hidden="true"></span> Myself / Self-referral</label>
+        <label class="chk-opt"><input type="checkbox" name="q16" value="School Nurse"><span class="chk-box" aria-hidden="true"></span> School Nurse</label>
+        <label class="chk-opt"><input type="checkbox" name="q16_other" value="Other"><span class="chk-box" aria-hidden="true"></span> Other: <input type="text" name="q16_other_text" class="write-in" aria-label="Other, please specify" style="width:90px;margin-left:5px;" placeholder=""></label>
+        <label class="chk-opt"><input type="checkbox" name="q16" value="Other school staff"><span class="chk-box" aria-hidden="true"></span> Other school staff</label>
+        <label class="chk-opt"><input type="checkbox" name="q16" value="Doctor or provider"><span class="chk-box" aria-hidden="true"></span> Doctor or provider</label>
       </div>
     </div>
 
     <div class="sec-head">Your care experience</div>
     <div class="q-block">
-      <div class="q-label"><span class="q-num">17. </span>How would you rate your relationship with your provider during this visit?</div>
-      <div class="scale-wrap">
-        <label class="scale-opt"><input type="radio" name="q17" value="Excellent"><div class="scale-box">☐</div><div class="scale-lbl">Excellent</div></label>
-        <label class="scale-opt"><input type="radio" name="q17" value="Very Good"><div class="scale-box">☐</div><div class="scale-lbl">Very Good</div></label>
-        <label class="scale-opt"><input type="radio" name="q17" value="Good"><div class="scale-box">☐</div><div class="scale-lbl">Good</div></label>
-        <label class="scale-opt"><input type="radio" name="q17" value="Fair"><div class="scale-box">☐</div><div class="scale-lbl">Fair</div></label>
-        <label class="scale-opt"><input type="radio" name="q17" value="Poor"><div class="scale-box">☐</div><div class="scale-lbl">Poor</div></label>
+      <div class="q-label" id="adult-q19-lbl"><span class="q-num">17. </span>How would you rate your relationship with your provider during this visit?</div>
+      <div class="scale-wrap" role="radiogroup" aria-labelledby="adult-q19-lbl">
+        <label class="scale-opt"><input type="radio" name="q17" value="Excellent"><div class="scale-box" aria-hidden="true">☐</div><div class="scale-lbl">Excellent</div></label>
+        <label class="scale-opt"><input type="radio" name="q17" value="Very Good"><div class="scale-box" aria-hidden="true">☐</div><div class="scale-lbl">Very Good</div></label>
+        <label class="scale-opt"><input type="radio" name="q17" value="Good"><div class="scale-box" aria-hidden="true">☐</div><div class="scale-lbl">Good</div></label>
+        <label class="scale-opt"><input type="radio" name="q17" value="Fair"><div class="scale-box" aria-hidden="true">☐</div><div class="scale-lbl">Fair</div></label>
+        <label class="scale-opt"><input type="radio" name="q17" value="Poor"><div class="scale-box" aria-hidden="true">☐</div><div class="scale-lbl">Poor</div></label>
       </div>
     </div>
     <div class="q-block">
-      <div class="q-label"><span class="q-num">18. </span>How easy was it to schedule and access this telehealth visit?</div>
-      <div class="scale-wrap">
-        <label class="scale-opt"><input type="radio" name="q18" value="Very Easy"><div class="scale-box">☐</div><div class="scale-lbl">Very Easy</div></label>
-        <label class="scale-opt"><input type="radio" name="q18" value="Easy"><div class="scale-box">☐</div><div class="scale-lbl">Easy</div></label>
-        <label class="scale-opt"><input type="radio" name="q18" value="Neutral"><div class="scale-box">☐</div><div class="scale-lbl">Neutral</div></label>
-        <label class="scale-opt"><input type="radio" name="q18" value="Difficult"><div class="scale-box">☐</div><div class="scale-lbl">Difficult</div></label>
-        <label class="scale-opt"><input type="radio" name="q18" value="Very Difficult"><div class="scale-box">☐</div><div class="scale-lbl">Very Difficult</div></label>
+      <div class="q-label" id="adult-q20-lbl"><span class="q-num">18. </span>How easy was it to schedule and access this telehealth visit?</div>
+      <div class="scale-wrap" role="radiogroup" aria-labelledby="adult-q20-lbl">
+        <label class="scale-opt"><input type="radio" name="q18" value="Very Easy"><div class="scale-box" aria-hidden="true">☐</div><div class="scale-lbl">Very Easy</div></label>
+        <label class="scale-opt"><input type="radio" name="q18" value="Easy"><div class="scale-box" aria-hidden="true">☐</div><div class="scale-lbl">Easy</div></label>
+        <label class="scale-opt"><input type="radio" name="q18" value="Neutral"><div class="scale-box" aria-hidden="true">☐</div><div class="scale-lbl">Neutral</div></label>
+        <label class="scale-opt"><input type="radio" name="q18" value="Difficult"><div class="scale-box" aria-hidden="true">☐</div><div class="scale-lbl">Difficult</div></label>
+        <label class="scale-opt"><input type="radio" name="q18" value="Very Difficult"><div class="scale-box" aria-hidden="true">☐</div><div class="scale-lbl">Very Difficult</div></label>
       </div>
     </div>
     <div class="q-block">
-      <div class="q-label"><span class="q-num">19. </span>Compared to before your visit, how do you feel now?</div>
-      <div class="scale-wrap">
-        <label class="scale-opt"><input type="radio" name="q19" value="Much better"><div class="scale-box">☐</div><div class="scale-lbl">Much Better</div></label>
-        <label class="scale-opt"><input type="radio" name="q19" value="Somewhat better"><div class="scale-box">☐</div><div class="scale-lbl">Somewhat Better</div></label>
-        <label class="scale-opt"><input type="radio" name="q19" value="About the same"><div class="scale-box">☐</div><div class="scale-lbl">About the Same</div></label>
-        <label class="scale-opt"><input type="radio" name="q19" value="Somewhat worse"><div class="scale-box">☐</div><div class="scale-lbl">Somewhat Worse</div></label>
-        <label class="scale-opt"><input type="radio" name="q19" value="Much worse"><div class="scale-box">☐</div><div class="scale-lbl">Much Worse</div></label>
+      <div class="q-label" id="adult-q21-lbl"><span class="q-num">19. </span>Compared to before your visit, how do you feel now?</div>
+      <div class="scale-wrap" role="radiogroup" aria-labelledby="adult-q21-lbl">
+        <label class="scale-opt"><input type="radio" name="q19" value="Much better"><div class="scale-box" aria-hidden="true">☐</div><div class="scale-lbl">Much Better</div></label>
+        <label class="scale-opt"><input type="radio" name="q19" value="Somewhat better"><div class="scale-box" aria-hidden="true">☐</div><div class="scale-lbl">Somewhat Better</div></label>
+        <label class="scale-opt"><input type="radio" name="q19" value="About the same"><div class="scale-box" aria-hidden="true">☐</div><div class="scale-lbl">About the Same</div></label>
+        <label class="scale-opt"><input type="radio" name="q19" value="Somewhat worse"><div class="scale-box" aria-hidden="true">☐</div><div class="scale-lbl">Somewhat Worse</div></label>
+        <label class="scale-opt"><input type="radio" name="q19" value="Much worse"><div class="scale-box" aria-hidden="true">☐</div><div class="scale-lbl">Much Worse</div></label>
       </div>
     </div>
     <div class="q-block">
-      <div class="q-label"><span class="q-num">20. </span>How long was it from when you (or your school) first reached out about this concern until you were seen?</div>
-      <div class="banded">
-        <label class="chk-opt"><input type="radio" name="q20" value="Same day"><span class="chk-box"></span> Same day</label>
-        <label class="chk-opt"><input type="radio" name="q20" value="1-2 days"><span class="chk-box"></span> 1–2 days</label>
-        <label class="chk-opt"><input type="radio" name="q20" value="3-4 days"><span class="chk-box"></span> 3–4 days</label>
-        <label class="chk-opt"><input type="radio" name="q20" value="5+ days"><span class="chk-box"></span> 5+ days</label>
-        <label class="chk-opt"><input type="radio" name="q20" value="Not sure"><span class="chk-box"></span> Not sure</label>
+      <div class="q-label" id="adult-q22-lbl"><span class="q-num">20. </span>How long was it from when you (or your school) first reached out about this concern until you were seen?</div>
+      <div class="banded" role="radiogroup" aria-labelledby="adult-q22-lbl">
+        <label class="chk-opt"><input type="radio" name="q20" value="Same day"><span class="chk-box" aria-hidden="true"></span> Same day</label>
+        <label class="chk-opt"><input type="radio" name="q20" value="1-2 days"><span class="chk-box" aria-hidden="true"></span> 1–2 days</label>
+        <label class="chk-opt"><input type="radio" name="q20" value="3-4 days"><span class="chk-box" aria-hidden="true"></span> 3–4 days</label>
+        <label class="chk-opt"><input type="radio" name="q20" value="5+ days"><span class="chk-box" aria-hidden="true"></span> 5+ days</label>
+        <label class="chk-opt"><input type="radio" name="q20" value="Not sure"><span class="chk-box" aria-hidden="true"></span> Not sure</label>
       </div>
     </div>
 
     <div class="sec-head">Comments &amp; suggestions</div>
     <div class="q-block">
-      <textarea class="comments-box" name="comments" placeholder="Please share any additional thoughts or feedback..."></textarea>
+      <textarea class="comments-box" aria-label="Comments and suggestions" name="comments" placeholder="Please share any additional thoughts or feedback..."></textarea>
     </div>
 
     <button type="submit" class="submit-btn">Submit survey</button>
@@ -550,225 +558,225 @@ pre.sql { font-family: 'Courier New', monospace; font-size: 11.5px; background: 
 
     <div class="sec-head">About your child's visit</div>
     <div class="field-grid">
-      <div class="field-item"><label>Child's name <span class="opt">optional</span></label><input type="text" name="child_name"></div>
-      <div class="field-item"><label>Parent / guardian name <span class="opt">optional</span></label><input type="text" name="parent_name"></div>
-      <div class="field-item"><label>Child's school <span class="req">*</span></label><input type="text" name="school" class="req-field" required></div>
-      <div class="field-item"><label>Date of visit <span class="opt">optional</span></label><input type="text" name="visit_date" placeholder="mm/dd/yyyy"></div>
-      <div class="field-item"><label>Child's zip code <span class="opt">optional</span></label><input type="text" name="zip_code"></div>
-      <div class="field-item"><label>Child's grade level <span class="opt">optional</span></label><input type="text" name="grade_level" placeholder="e.g. 3rd grade"></div>
+      <div class="field-item"><label for="parent-child_name">Child's name <span class="opt">optional</span></label><input id="parent-child_name" type="text" name="child_name"></div>
+      <div class="field-item"><label for="parent-parent_name">Parent / guardian name <span class="opt">optional</span></label><input id="parent-parent_name" type="text" name="parent_name"></div>
+      <div class="field-item"><label for="parent-school">Child's school <span class="req">*</span></label><input id="parent-school" type="text" name="school" class="req-field" required></div>
+      <div class="field-item"><label for="parent-visit_date">Date of visit <span class="opt">optional</span></label><input id="parent-visit_date" type="text" name="visit_date" placeholder="mm/dd/yyyy"></div>
+      <div class="field-item"><label for="parent-zip_code">Child's zip code <span class="opt">optional</span></label><input id="parent-zip_code" type="text" name="zip_code"></div>
+      <div class="field-item"><label for="parent-grade_level">Child's grade level <span class="opt">optional</span></label><input id="parent-grade_level" type="text" name="grade_level" placeholder="e.g. 3rd grade"></div>
     </div>
     <div class="q-block">
-      <div class="q-label">Type of concern</div>
-      <div class="inline-row">
-        <label class="inline-opt"><input type="radio" name="concern_type" value="Illness"><span class="chk-box"></span> Illness</label>
-        <label class="inline-opt"><input type="radio" name="concern_type" value="Injury"><span class="chk-box"></span> Injury</label>
-        <label class="inline-opt"><input type="radio" name="concern_type" value="Behavioral Health"><span class="chk-box"></span> Behavioral Health</label>
-        <label class="inline-opt"><input type="radio" name="concern_type" value="Other"><span class="chk-box"></span> Other</label>
+      <div class="q-label" id="parent-q1-lbl">Type of concern</div>
+      <div class="inline-row" role="radiogroup" aria-labelledby="parent-q1-lbl">
+        <label class="inline-opt"><input type="radio" name="concern_type" value="Illness"><span class="chk-box" aria-hidden="true"></span> Illness</label>
+        <label class="inline-opt"><input type="radio" name="concern_type" value="Injury"><span class="chk-box" aria-hidden="true"></span> Injury</label>
+        <label class="inline-opt"><input type="radio" name="concern_type" value="Behavioral Health"><span class="chk-box" aria-hidden="true"></span> Behavioral Health</label>
+        <label class="inline-opt"><input type="radio" name="concern_type" value="Other"><span class="chk-box" aria-hidden="true"></span> Other</label>
       </div>
     </div>
     <div class="q-block">
-      <div class="q-label">Is this your child's first visit with Health-e-Schools?</div>
-      <div class="yn-row">
-        <label class="yn-opt"><input type="radio" name="first_visit" value="Yes"><span class="yn-box"></span> Yes</label>
-        <label class="yn-opt"><input type="radio" name="first_visit" value="No"><span class="yn-box"></span> No</label>
+      <div class="q-label" id="parent-q2-lbl">Is this your child's first visit with Health-e-Schools?</div>
+      <div class="yn-row" role="radiogroup" aria-labelledby="parent-q2-lbl">
+        <label class="yn-opt"><input type="radio" name="first_visit" value="Yes"><span class="yn-box" aria-hidden="true"></span> Yes</label>
+        <label class="yn-opt"><input type="radio" name="first_visit" value="No"><span class="yn-box" aria-hidden="true"></span> No</label>
       </div>
     </div>
 
     <div class="sec-head">Overall satisfaction</div>
     <div class="q-block">
-      <div class="q-label"><span class="q-num">1. </span>Overall, how satisfied were you with the care your child received?</div>
-      <div class="scale-wrap">
-        <label class="scale-opt"><input type="radio" name="q1" value="6"><div class="scale-box">☐</div><div class="scale-lbl">Very Satisfied</div></label>
-        <label class="scale-opt"><input type="radio" name="q1" value="5"><div class="scale-box">☐</div><div class="scale-lbl">Satisfied</div></label>
-        <label class="scale-opt"><input type="radio" name="q1" value="4"><div class="scale-box">☐</div><div class="scale-lbl">Somewhat Satisfied</div></label>
-        <label class="scale-opt"><input type="radio" name="q1" value="3"><div class="scale-box">☐</div><div class="scale-lbl">Somewhat Dissatisfied</div></label>
-        <label class="scale-opt"><input type="radio" name="q1" value="2"><div class="scale-box">☐</div><div class="scale-lbl">Dissatisfied</div></label>
-        <label class="scale-opt"><input type="radio" name="q1" value="1"><div class="scale-box">☐</div><div class="scale-lbl">Very Dissatisfied</div></label>
+      <div class="q-label" id="parent-q3-lbl"><span class="q-num">1. </span>Overall, how satisfied were you with the care your child received?</div>
+      <div class="scale-wrap" role="radiogroup" aria-labelledby="parent-q3-lbl">
+        <label class="scale-opt"><input type="radio" name="q1" value="6"><div class="scale-box" aria-hidden="true">☐</div><div class="scale-lbl">Very Satisfied</div></label>
+        <label class="scale-opt"><input type="radio" name="q1" value="5"><div class="scale-box" aria-hidden="true">☐</div><div class="scale-lbl">Satisfied</div></label>
+        <label class="scale-opt"><input type="radio" name="q1" value="4"><div class="scale-box" aria-hidden="true">☐</div><div class="scale-lbl">Somewhat Satisfied</div></label>
+        <label class="scale-opt"><input type="radio" name="q1" value="3"><div class="scale-box" aria-hidden="true">☐</div><div class="scale-lbl">Somewhat Dissatisfied</div></label>
+        <label class="scale-opt"><input type="radio" name="q1" value="2"><div class="scale-box" aria-hidden="true">☐</div><div class="scale-lbl">Dissatisfied</div></label>
+        <label class="scale-opt"><input type="radio" name="q1" value="1"><div class="scale-box" aria-hidden="true">☐</div><div class="scale-lbl">Very Dissatisfied</div></label>
       </div>
     </div>
     <div class="q-block">
-      <div class="q-label"><span class="q-num">2. </span>Did the visit resolve your child's health concern?</div>
-      <div class="yn-row">
-        <label class="yn-opt"><input type="radio" name="q2" value="Yes"><span class="yn-box"></span> Yes</label>
-        <label class="yn-opt"><input type="radio" name="q2" value="No"><span class="yn-box"></span> No</label>
+      <div class="q-label" id="parent-q4-lbl"><span class="q-num">2. </span>Did the visit resolve your child's health concern?</div>
+      <div class="yn-row" role="radiogroup" aria-labelledby="parent-q4-lbl">
+        <label class="yn-opt"><input type="radio" name="q2" value="Yes"><span class="yn-box" aria-hidden="true"></span> Yes</label>
+        <label class="yn-opt"><input type="radio" name="q2" value="No"><span class="yn-box" aria-hidden="true"></span> No</label>
       </div>
     </div>
     <div class="q-block">
-      <div class="q-label"><span class="q-num">3. </span>After the visit, did your child seek additional care for the same concern?</div>
-      <div class="chk-grid chk-grid-2">
-        <label class="chk-opt"><input type="radio" name="q3" value="No - fully resolved"><span class="chk-box"></span> No — fully resolved</label>
-        <label class="chk-opt"><input type="radio" name="q3" value="Yes - Primary care"><span class="chk-box"></span> Yes — Primary care</label>
-        <label class="chk-opt"><input type="radio" name="q3" value="Yes - Urgent care"><span class="chk-box"></span> Yes — Urgent care</label>
-        <label class="chk-opt"><input type="radio" name="q3" value="Yes - Emergency room"><span class="chk-box"></span> Yes — Emergency room</label>
+      <div class="q-label" id="parent-q5-lbl"><span class="q-num">3. </span>After the visit, did your child seek additional care for the same concern?</div>
+      <div class="chk-grid chk-grid-2" role="radiogroup" aria-labelledby="parent-q5-lbl">
+        <label class="chk-opt"><input type="radio" name="q3" value="No - fully resolved"><span class="chk-box" aria-hidden="true"></span> No — fully resolved</label>
+        <label class="chk-opt"><input type="radio" name="q3" value="Yes - Primary care"><span class="chk-box" aria-hidden="true"></span> Yes — Primary care</label>
+        <label class="chk-opt"><input type="radio" name="q3" value="Yes - Urgent care"><span class="chk-box" aria-hidden="true"></span> Yes — Urgent care</label>
+        <label class="chk-opt"><input type="radio" name="q3" value="Yes - Emergency room"><span class="chk-box" aria-hidden="true"></span> Yes — Emergency room</label>
       </div>
     </div>
     <div class="q-block">
-      <div class="q-label"><span class="q-num">4. </span>Would you recommend Health-e-Schools to other parents or guardians?</div>
-      <div class="yn-row">
-        <label class="yn-opt"><input type="radio" name="q4" value="Yes"><span class="yn-box"></span> Yes</label>
-        <label class="yn-opt"><input type="radio" name="q4" value="No"><span class="yn-box"></span> No</label>
+      <div class="q-label" id="parent-q6-lbl"><span class="q-num">4. </span>Would you recommend Health-e-Schools to other parents or guardians?</div>
+      <div class="yn-row" role="radiogroup" aria-labelledby="parent-q6-lbl">
+        <label class="yn-opt"><input type="radio" name="q4" value="Yes"><span class="yn-box" aria-hidden="true"></span> Yes</label>
+        <label class="yn-opt"><input type="radio" name="q4" value="No"><span class="yn-box" aria-hidden="true"></span> No</label>
       </div>
     </div>
     <div class="q-block">
-      <div class="q-label"><span class="q-num">5. </span>Do you feel your child benefitted from having Health-e-Schools at school?</div>
-      <div class="yn-row">
-        <label class="yn-opt"><input type="radio" name="q5" value="Yes"><span class="yn-box"></span> Yes</label>
-        <label class="yn-opt"><input type="radio" name="q5" value="No"><span class="yn-box"></span> No</label>
+      <div class="q-label" id="parent-q7-lbl"><span class="q-num">5. </span>Do you feel your child benefitted from having Health-e-Schools at school?</div>
+      <div class="yn-row" role="radiogroup" aria-labelledby="parent-q7-lbl">
+        <label class="yn-opt"><input type="radio" name="q5" value="Yes"><span class="yn-box" aria-hidden="true"></span> Yes</label>
+        <label class="yn-opt"><input type="radio" name="q5" value="No"><span class="yn-box" aria-hidden="true"></span> No</label>
       </div>
     </div>
     <div class="q-block">
-      <div class="q-label"><span class="q-num">6. </span>How would you rate quality of care compared to another healthcare facility?</div>
-      <div class="inline-row">
-        <label class="inline-opt"><input type="radio" name="q6" value="Better"><span class="chk-box"></span> Better</label>
-        <label class="inline-opt"><input type="radio" name="q6" value="About the same"><span class="chk-box"></span> About the same</label>
-        <label class="inline-opt"><input type="radio" name="q6" value="Not as good"><span class="chk-box"></span> Not as good</label>
+      <div class="q-label" id="parent-q8-lbl"><span class="q-num">6. </span>How would you rate quality of care compared to another healthcare facility?</div>
+      <div class="inline-row" role="radiogroup" aria-labelledby="parent-q8-lbl">
+        <label class="inline-opt"><input type="radio" name="q6" value="Better"><span class="chk-box" aria-hidden="true"></span> Better</label>
+        <label class="inline-opt"><input type="radio" name="q6" value="About the same"><span class="chk-box" aria-hidden="true"></span> About the same</label>
+        <label class="inline-opt"><input type="radio" name="q6" value="Not as good"><span class="chk-box" aria-hidden="true"></span> Not as good</label>
       </div>
     </div>
     <div class="q-block">
-      <div class="q-label"><span class="q-num">7. </span>Did you feel well-informed about the telehealth process before the visit?</div>
-      <div class="yn-row">
-        <label class="yn-opt"><input type="radio" name="q7" value="Yes"><span class="yn-box"></span> Yes</label>
-        <label class="yn-opt"><input type="radio" name="q7" value="No"><span class="yn-box"></span> No</label>
+      <div class="q-label" id="parent-q9-lbl"><span class="q-num">7. </span>Did you feel well-informed about the telehealth process before the visit?</div>
+      <div class="yn-row" role="radiogroup" aria-labelledby="parent-q9-lbl">
+        <label class="yn-opt"><input type="radio" name="q7" value="Yes"><span class="yn-box" aria-hidden="true"></span> Yes</label>
+        <label class="yn-opt"><input type="radio" name="q7" value="No"><span class="yn-box" aria-hidden="true"></span> No</label>
       </div>
     </div>
     <div class="q-block">
-      <div class="q-label"><span class="q-num">8. </span>Did you receive communication about the visit afterward?</div>
-      <div class="yn-row">
-        <label class="yn-opt"><input type="radio" name="q8" value="Yes"><span class="yn-box"></span> Yes</label>
-        <label class="yn-opt"><input type="radio" name="q8" value="No"><span class="yn-box"></span> No</label>
+      <div class="q-label" id="parent-q10-lbl"><span class="q-num">8. </span>Did you receive communication about the visit afterward?</div>
+      <div class="yn-row" role="radiogroup" aria-labelledby="parent-q10-lbl">
+        <label class="yn-opt"><input type="radio" name="q8" value="Yes"><span class="yn-box" aria-hidden="true"></span> Yes</label>
+        <label class="yn-opt"><input type="radio" name="q8" value="No"><span class="yn-box" aria-hidden="true"></span> No</label>
       </div>
     </div>
 
     <div class="sec-head">Convenience &amp; impact</div>
     <div class="q-block">
-      <div class="q-label"><span class="q-num">9. </span>Was your child able to return to class after the visit?</div>
-      <div class="yn-row">
-        <label class="yn-opt"><input type="radio" name="q9" value="Yes"><span class="yn-box"></span> Yes</label>
-        <label class="yn-opt"><input type="radio" name="q9" value="No"><span class="yn-box"></span> No</label>
+      <div class="q-label" id="parent-q11-lbl"><span class="q-num">9. </span>Was your child able to return to class after the visit?</div>
+      <div class="yn-row" role="radiogroup" aria-labelledby="parent-q11-lbl">
+        <label class="yn-opt"><input type="radio" name="q9" value="Yes"><span class="yn-box" aria-hidden="true"></span> Yes</label>
+        <label class="yn-opt"><input type="radio" name="q9" value="No"><span class="yn-box" aria-hidden="true"></span> No</label>
       </div>
     </div>
     <div class="q-block">
-      <div class="q-label"><span class="q-num">10. </span>Did Health-e-Schools help keep your child from missing school?</div>
-      <div class="yn-row">
-        <label class="yn-opt"><input type="radio" name="q10" value="Yes"><span class="yn-box"></span> Yes</label>
-        <label class="yn-opt"><input type="radio" name="q10" value="No"><span class="yn-box"></span> No</label>
+      <div class="q-label" id="parent-q12-lbl"><span class="q-num">10. </span>Did Health-e-Schools help keep your child from missing school?</div>
+      <div class="yn-row" role="radiogroup" aria-labelledby="parent-q12-lbl">
+        <label class="yn-opt"><input type="radio" name="q10" value="Yes"><span class="yn-box" aria-hidden="true"></span> Yes</label>
+        <label class="yn-opt"><input type="radio" name="q10" value="No"><span class="yn-box" aria-hidden="true"></span> No</label>
       </div>
     </div>
     <div class="q-block">
-      <div class="q-label"><span class="q-num">11. </span>Were you able to stay at work during your child's visit?</div>
-      <div class="yn-row">
-        <label class="yn-opt"><input type="radio" name="q11_work" value="Yes"><span class="yn-box"></span> Yes</label>
-        <label class="yn-opt"><input type="radio" name="q11_work" value="No"><span class="yn-box"></span> No</label>
-        <label class="yn-opt"><input type="radio" name="q11_work" value="Not applicable"><span class="yn-box"></span> Not applicable</label>
+      <div class="q-label" id="parent-q13-lbl"><span class="q-num">11. </span>Were you able to stay at work during your child's visit?</div>
+      <div class="yn-row" role="radiogroup" aria-labelledby="parent-q13-lbl">
+        <label class="yn-opt"><input type="radio" name="q11_work" value="Yes"><span class="yn-box" aria-hidden="true"></span> Yes</label>
+        <label class="yn-opt"><input type="radio" name="q11_work" value="No"><span class="yn-box" aria-hidden="true"></span> No</label>
+        <label class="yn-opt"><input type="radio" name="q11_work" value="Not applicable"><span class="yn-box" aria-hidden="true"></span> Not applicable</label>
       </div>
     </div>
     <div class="q-block">
-      <div class="q-label"><span class="q-num">12. </span>How far would you have traveled for care without Health-e-Schools?</div>
-      <div class="banded">
-        <label class="chk-opt"><input type="radio" name="q12" value="Less than 10 miles"><span class="chk-box"></span> Less than 10 miles</label>
-        <label class="chk-opt"><input type="radio" name="q12" value="10-30 miles"><span class="chk-box"></span> 10–30 miles</label>
-        <label class="chk-opt"><input type="radio" name="q12" value="30-60 miles"><span class="chk-box"></span> 30–60 miles</label>
-        <label class="chk-opt"><input type="radio" name="q12" value="60+ miles"><span class="chk-box"></span> 60+ miles</label>
+      <div class="q-label" id="parent-q14-lbl"><span class="q-num">12. </span>How far would you have traveled for care without Health-e-Schools?</div>
+      <div class="banded" role="radiogroup" aria-labelledby="parent-q14-lbl">
+        <label class="chk-opt"><input type="radio" name="q12" value="Less than 10 miles"><span class="chk-box" aria-hidden="true"></span> Less than 10 miles</label>
+        <label class="chk-opt"><input type="radio" name="q12" value="10-30 miles"><span class="chk-box" aria-hidden="true"></span> 10–30 miles</label>
+        <label class="chk-opt"><input type="radio" name="q12" value="30-60 miles"><span class="chk-box" aria-hidden="true"></span> 30–60 miles</label>
+        <label class="chk-opt"><input type="radio" name="q12" value="60+ miles"><span class="chk-box" aria-hidden="true"></span> 60+ miles</label>
       </div>
     </div>
     <div class="q-block">
-      <div class="q-label"><span class="q-num">13. </span>How much school time did your child save?</div>
-      <div class="banded">
-        <label class="chk-opt"><input type="radio" name="q13_time" value="Less than 30 min"><span class="chk-box"></span> Less than 30 min</label>
-        <label class="chk-opt"><input type="radio" name="q13_time" value="30-60 min"><span class="chk-box"></span> 30–60 min</label>
-        <label class="chk-opt"><input type="radio" name="q13_time" value="1-2 hours"><span class="chk-box"></span> 1–2 hours</label>
-        <label class="chk-opt"><input type="radio" name="q13_time" value="More than 2 hours"><span class="chk-box"></span> More than 2 hours</label>
+      <div class="q-label" id="parent-q15-lbl"><span class="q-num">13. </span>How much school time did your child save?</div>
+      <div class="banded" role="radiogroup" aria-labelledby="parent-q15-lbl">
+        <label class="chk-opt"><input type="radio" name="q13_time" value="Less than 30 min"><span class="chk-box" aria-hidden="true"></span> Less than 30 min</label>
+        <label class="chk-opt"><input type="radio" name="q13_time" value="30-60 min"><span class="chk-box" aria-hidden="true"></span> 30–60 min</label>
+        <label class="chk-opt"><input type="radio" name="q13_time" value="1-2 hours"><span class="chk-box" aria-hidden="true"></span> 1–2 hours</label>
+        <label class="chk-opt"><input type="radio" name="q13_time" value="More than 2 hours"><span class="chk-box" aria-hidden="true"></span> More than 2 hours</label>
       </div>
     </div>
     <div class="q-block">
-      <div class="q-label"><span class="q-num">14. </span>If Health-e-Schools had not been available, what would you have done? (Check all that apply)</div>
-      <div class="chk-grid chk-grid-3">
-        <label class="chk-opt"><input type="checkbox" name="q14" value="Kept child home"><span class="chk-box"></span> Kept child home</label>
-        <label class="chk-opt"><input type="checkbox" name="q14" value="Sent to school / waited"><span class="chk-box"></span> Sent to school / waited</label>
-        <label class="chk-opt"><input type="checkbox" name="q14" value="Taken to regular doctor"><span class="chk-box"></span> Taken to regular doctor</label>
-        <label class="chk-opt"><input type="checkbox" name="q14" value="Taken to urgent care"><span class="chk-box"></span> Taken to urgent care</label>
-        <label class="chk-opt"><input type="checkbox" name="q14" value="Taken to the ER"><span class="chk-box"></span> Taken to the ER</label>
-        <label class="chk-opt"><input type="checkbox" name="q14_other" value="Other"><span class="chk-box"></span> Other: <input type="text" name="q14_other_text" class="write-in" style="width:90px;margin-left:5px;" placeholder=""></label>
+      <div class="q-label" id="parent-q16-lbl"><span class="q-num">14. </span>If Health-e-Schools had not been available, what would you have done? (Check all that apply)</div>
+      <div class="chk-grid chk-grid-3" role="group" aria-labelledby="parent-q16-lbl">
+        <label class="chk-opt"><input type="checkbox" name="q14" value="Kept child home"><span class="chk-box" aria-hidden="true"></span> Kept child home</label>
+        <label class="chk-opt"><input type="checkbox" name="q14" value="Sent to school / waited"><span class="chk-box" aria-hidden="true"></span> Sent to school / waited</label>
+        <label class="chk-opt"><input type="checkbox" name="q14" value="Taken to regular doctor"><span class="chk-box" aria-hidden="true"></span> Taken to regular doctor</label>
+        <label class="chk-opt"><input type="checkbox" name="q14" value="Taken to urgent care"><span class="chk-box" aria-hidden="true"></span> Taken to urgent care</label>
+        <label class="chk-opt"><input type="checkbox" name="q14" value="Taken to the ER"><span class="chk-box" aria-hidden="true"></span> Taken to the ER</label>
+        <label class="chk-opt"><input type="checkbox" name="q14_other" value="Other"><span class="chk-box" aria-hidden="true"></span> Other: <input type="text" name="q14_other_text" class="write-in" aria-label="Other, please specify" style="width:90px;margin-left:5px;" placeholder=""></label>
       </div>
     </div>
 
     <div class="sec-head">Healthcare background</div>
     <div class="q-block">
-      <div class="q-label"><span class="q-num">15. </span>Does your child have a regular doctor for routine visits?</div>
-      <div class="yn-row">
-        <label class="yn-opt"><input type="radio" name="q15" value="Yes"><span class="yn-box"></span> Yes</label>
-        <label class="yn-opt"><input type="radio" name="q15" value="No"><span class="yn-box"></span> No</label>
+      <div class="q-label" id="parent-q17-lbl"><span class="q-num">15. </span>Does your child have a regular doctor for routine visits?</div>
+      <div class="yn-row" role="radiogroup" aria-labelledby="parent-q17-lbl">
+        <label class="yn-opt"><input type="radio" name="q15" value="Yes"><span class="yn-box" aria-hidden="true"></span> Yes</label>
+        <label class="yn-opt"><input type="radio" name="q15" value="No"><span class="yn-box" aria-hidden="true"></span> No</label>
       </div>
     </div>
     <div class="q-block">
-      <div class="q-label"><span class="q-num">16. </span>How do you typically pay for your child's medical services? (Check all that apply)</div>
-      <div class="chk-grid chk-grid-3">
-        <label class="chk-opt"><input type="checkbox" name="q16" value="Self-pay"><span class="chk-box"></span> Self-pay</label>
-        <label class="chk-opt"><input type="checkbox" name="q16" value="Private Insurance"><span class="chk-box"></span> Private Insurance</label>
-        <label class="chk-opt"><input type="checkbox" name="q16" value="Medicaid"><span class="chk-box"></span> Medicaid</label>
-        <label class="chk-opt"><input type="checkbox" name="q16" value="Medicare"><span class="chk-box"></span> Medicare</label>
-        <label class="chk-opt"><input type="checkbox" name="q16" value="Unable to pay"><span class="chk-box"></span> Unable to pay</label>
-        <label class="chk-opt"><input type="checkbox" name="q16_other" value="Other"><span class="chk-box"></span> Other: <input type="text" name="q16_other_text" class="write-in" style="width:90px;margin-left:5px;" placeholder=""></label>
+      <div class="q-label" id="parent-q18-lbl"><span class="q-num">16. </span>How do you typically pay for your child's medical services? (Check all that apply)</div>
+      <div class="chk-grid chk-grid-3" role="group" aria-labelledby="parent-q18-lbl">
+        <label class="chk-opt"><input type="checkbox" name="q16" value="Self-pay"><span class="chk-box" aria-hidden="true"></span> Self-pay</label>
+        <label class="chk-opt"><input type="checkbox" name="q16" value="Private Insurance"><span class="chk-box" aria-hidden="true"></span> Private Insurance</label>
+        <label class="chk-opt"><input type="checkbox" name="q16" value="Medicaid"><span class="chk-box" aria-hidden="true"></span> Medicaid</label>
+        <label class="chk-opt"><input type="checkbox" name="q16" value="Medicare"><span class="chk-box" aria-hidden="true"></span> Medicare</label>
+        <label class="chk-opt"><input type="checkbox" name="q16" value="Unable to pay"><span class="chk-box" aria-hidden="true"></span> Unable to pay</label>
+        <label class="chk-opt"><input type="checkbox" name="q16_other" value="Other"><span class="chk-box" aria-hidden="true"></span> Other: <input type="text" name="q16_other_text" class="write-in" aria-label="Other, please specify" style="width:90px;margin-left:5px;" placeholder=""></label>
       </div>
     </div>
 
     <div class="sec-head">How did you hear about us?</div>
     <div class="q-block">
-      <div class="q-label"><span class="q-num">17. </span>Who suggested that Health-e-Schools see your child? (Check all that apply)</div>
-      <div class="chk-grid chk-grid-3">
-        <label class="chk-opt"><input type="checkbox" name="q17" value="Parent or Guardian"><span class="chk-box"></span> Parent or Guardian</label>
-        <label class="chk-opt"><input type="checkbox" name="q17" value="School Nurse"><span class="chk-box"></span> School Nurse</label>
-        <label class="chk-opt"><input type="checkbox" name="q17_other" value="Other"><span class="chk-box"></span> Other: <input type="text" name="q17_other_text" class="write-in" style="width:90px;margin-left:5px;" placeholder=""></label>
-        <label class="chk-opt"><input type="checkbox" name="q17" value="Other school staff"><span class="chk-box"></span> Other school staff</label>
-        <label class="chk-opt"><input type="checkbox" name="q17" value="Doctor or provider"><span class="chk-box"></span> Doctor or provider</label>
+      <div class="q-label" id="parent-q19-lbl"><span class="q-num">17. </span>Who suggested that Health-e-Schools see your child? (Check all that apply)</div>
+      <div class="chk-grid chk-grid-3" role="group" aria-labelledby="parent-q19-lbl">
+        <label class="chk-opt"><input type="checkbox" name="q17" value="Parent or Guardian"><span class="chk-box" aria-hidden="true"></span> Parent or Guardian</label>
+        <label class="chk-opt"><input type="checkbox" name="q17" value="School Nurse"><span class="chk-box" aria-hidden="true"></span> School Nurse</label>
+        <label class="chk-opt"><input type="checkbox" name="q17_other" value="Other"><span class="chk-box" aria-hidden="true"></span> Other: <input type="text" name="q17_other_text" class="write-in" aria-label="Other, please specify" style="width:90px;margin-left:5px;" placeholder=""></label>
+        <label class="chk-opt"><input type="checkbox" name="q17" value="Other school staff"><span class="chk-box" aria-hidden="true"></span> Other school staff</label>
+        <label class="chk-opt"><input type="checkbox" name="q17" value="Doctor or provider"><span class="chk-box" aria-hidden="true"></span> Doctor or provider</label>
       </div>
     </div>
 
     <div class="sec-head">Your child's care experience</div>
     <div class="q-block">
-      <div class="q-label"><span class="q-num">18. </span>How would you rate your relationship with your child's provider during this visit?</div>
-      <div class="scale-wrap">
-        <label class="scale-opt"><input type="radio" name="q18" value="Excellent"><div class="scale-box">☐</div><div class="scale-lbl">Excellent</div></label>
-        <label class="scale-opt"><input type="radio" name="q18" value="Very Good"><div class="scale-box">☐</div><div class="scale-lbl">Very Good</div></label>
-        <label class="scale-opt"><input type="radio" name="q18" value="Good"><div class="scale-box">☐</div><div class="scale-lbl">Good</div></label>
-        <label class="scale-opt"><input type="radio" name="q18" value="Fair"><div class="scale-box">☐</div><div class="scale-lbl">Fair</div></label>
-        <label class="scale-opt"><input type="radio" name="q18" value="Poor"><div class="scale-box">☐</div><div class="scale-lbl">Poor</div></label>
+      <div class="q-label" id="parent-q20-lbl"><span class="q-num">18. </span>How would you rate your relationship with your child's provider during this visit?</div>
+      <div class="scale-wrap" role="radiogroup" aria-labelledby="parent-q20-lbl">
+        <label class="scale-opt"><input type="radio" name="q18" value="Excellent"><div class="scale-box" aria-hidden="true">☐</div><div class="scale-lbl">Excellent</div></label>
+        <label class="scale-opt"><input type="radio" name="q18" value="Very Good"><div class="scale-box" aria-hidden="true">☐</div><div class="scale-lbl">Very Good</div></label>
+        <label class="scale-opt"><input type="radio" name="q18" value="Good"><div class="scale-box" aria-hidden="true">☐</div><div class="scale-lbl">Good</div></label>
+        <label class="scale-opt"><input type="radio" name="q18" value="Fair"><div class="scale-box" aria-hidden="true">☐</div><div class="scale-lbl">Fair</div></label>
+        <label class="scale-opt"><input type="radio" name="q18" value="Poor"><div class="scale-box" aria-hidden="true">☐</div><div class="scale-lbl">Poor</div></label>
       </div>
     </div>
     <div class="q-block">
-      <div class="q-label"><span class="q-num">19. </span>How easy was it to schedule and access this telehealth visit for your child?</div>
-      <div class="scale-wrap">
-        <label class="scale-opt"><input type="radio" name="q19" value="Very Easy"><div class="scale-box">☐</div><div class="scale-lbl">Very Easy</div></label>
-        <label class="scale-opt"><input type="radio" name="q19" value="Easy"><div class="scale-box">☐</div><div class="scale-lbl">Easy</div></label>
-        <label class="scale-opt"><input type="radio" name="q19" value="Neutral"><div class="scale-box">☐</div><div class="scale-lbl">Neutral</div></label>
-        <label class="scale-opt"><input type="radio" name="q19" value="Difficult"><div class="scale-box">☐</div><div class="scale-lbl">Difficult</div></label>
-        <label class="scale-opt"><input type="radio" name="q19" value="Very Difficult"><div class="scale-box">☐</div><div class="scale-lbl">Very Difficult</div></label>
+      <div class="q-label" id="parent-q21-lbl"><span class="q-num">19. </span>How easy was it to schedule and access this telehealth visit for your child?</div>
+      <div class="scale-wrap" role="radiogroup" aria-labelledby="parent-q21-lbl">
+        <label class="scale-opt"><input type="radio" name="q19" value="Very Easy"><div class="scale-box" aria-hidden="true">☐</div><div class="scale-lbl">Very Easy</div></label>
+        <label class="scale-opt"><input type="radio" name="q19" value="Easy"><div class="scale-box" aria-hidden="true">☐</div><div class="scale-lbl">Easy</div></label>
+        <label class="scale-opt"><input type="radio" name="q19" value="Neutral"><div class="scale-box" aria-hidden="true">☐</div><div class="scale-lbl">Neutral</div></label>
+        <label class="scale-opt"><input type="radio" name="q19" value="Difficult"><div class="scale-box" aria-hidden="true">☐</div><div class="scale-lbl">Difficult</div></label>
+        <label class="scale-opt"><input type="radio" name="q19" value="Very Difficult"><div class="scale-box" aria-hidden="true">☐</div><div class="scale-lbl">Very Difficult</div></label>
       </div>
     </div>
     <div class="q-block">
-      <div class="q-label"><span class="q-num">20. </span>Compared to before the visit, how does your child feel now?</div>
-      <div class="scale-wrap">
-        <label class="scale-opt"><input type="radio" name="q20" value="Much better"><div class="scale-box">☐</div><div class="scale-lbl">Much Better</div></label>
-        <label class="scale-opt"><input type="radio" name="q20" value="Somewhat better"><div class="scale-box">☐</div><div class="scale-lbl">Somewhat Better</div></label>
-        <label class="scale-opt"><input type="radio" name="q20" value="About the same"><div class="scale-box">☐</div><div class="scale-lbl">About the Same</div></label>
-        <label class="scale-opt"><input type="radio" name="q20" value="Somewhat worse"><div class="scale-box">☐</div><div class="scale-lbl">Somewhat Worse</div></label>
-        <label class="scale-opt"><input type="radio" name="q20" value="Much worse"><div class="scale-box">☐</div><div class="scale-lbl">Much Worse</div></label>
+      <div class="q-label" id="parent-q22-lbl"><span class="q-num">20. </span>Compared to before the visit, how does your child feel now?</div>
+      <div class="scale-wrap" role="radiogroup" aria-labelledby="parent-q22-lbl">
+        <label class="scale-opt"><input type="radio" name="q20" value="Much better"><div class="scale-box" aria-hidden="true">☐</div><div class="scale-lbl">Much Better</div></label>
+        <label class="scale-opt"><input type="radio" name="q20" value="Somewhat better"><div class="scale-box" aria-hidden="true">☐</div><div class="scale-lbl">Somewhat Better</div></label>
+        <label class="scale-opt"><input type="radio" name="q20" value="About the same"><div class="scale-box" aria-hidden="true">☐</div><div class="scale-lbl">About the Same</div></label>
+        <label class="scale-opt"><input type="radio" name="q20" value="Somewhat worse"><div class="scale-box" aria-hidden="true">☐</div><div class="scale-lbl">Somewhat Worse</div></label>
+        <label class="scale-opt"><input type="radio" name="q20" value="Much worse"><div class="scale-box" aria-hidden="true">☐</div><div class="scale-lbl">Much Worse</div></label>
       </div>
     </div>
     <div class="q-block">
-      <div class="q-label"><span class="q-num">21. </span>How long was it from when you (or your child's school) first reached out about this concern until your child was seen?</div>
-      <div class="banded">
-        <label class="chk-opt"><input type="radio" name="q21" value="Same day"><span class="chk-box"></span> Same day</label>
-        <label class="chk-opt"><input type="radio" name="q21" value="1-2 days"><span class="chk-box"></span> 1–2 days</label>
-        <label class="chk-opt"><input type="radio" name="q21" value="3-4 days"><span class="chk-box"></span> 3–4 days</label>
-        <label class="chk-opt"><input type="radio" name="q21" value="5+ days"><span class="chk-box"></span> 5+ days</label>
-        <label class="chk-opt"><input type="radio" name="q21" value="Not sure"><span class="chk-box"></span> Not sure</label>
+      <div class="q-label" id="parent-q23-lbl"><span class="q-num">21. </span>How long was it from when you (or your child's school) first reached out about this concern until your child was seen?</div>
+      <div class="banded" role="radiogroup" aria-labelledby="parent-q23-lbl">
+        <label class="chk-opt"><input type="radio" name="q21" value="Same day"><span class="chk-box" aria-hidden="true"></span> Same day</label>
+        <label class="chk-opt"><input type="radio" name="q21" value="1-2 days"><span class="chk-box" aria-hidden="true"></span> 1–2 days</label>
+        <label class="chk-opt"><input type="radio" name="q21" value="3-4 days"><span class="chk-box" aria-hidden="true"></span> 3–4 days</label>
+        <label class="chk-opt"><input type="radio" name="q21" value="5+ days"><span class="chk-box" aria-hidden="true"></span> 5+ days</label>
+        <label class="chk-opt"><input type="radio" name="q21" value="Not sure"><span class="chk-box" aria-hidden="true"></span> Not sure</label>
       </div>
     </div>
 
     <div class="sec-head">Comments &amp; suggestions</div>
     <div class="q-block">
-      <textarea class="comments-box" name="comments" placeholder="Please share any additional thoughts or feedback..."></textarea>
+      <textarea class="comments-box" aria-label="Comments and suggestions" name="comments" placeholder="Please share any additional thoughts or feedback..."></textarea>
     </div>
 
     <button type="submit" class="submit-btn">Submit survey</button>
@@ -797,217 +805,217 @@ pre.sql { font-family: 'Courier New', monospace; font-size: 11.5px; background: 
 
     <div class="sec-head">About your visit</div>
     <div class="field-grid">
-      <div class="field-item"><label>Patient name <span class="opt">optional</span></label><input type="text" name="patient_name"></div>
-      <div class="field-item"><label>Clinic location <span class="req">*</span></label><input type="text" name="clinic_location" class="req-field" required></div>
-      <div class="field-item"><label>Date of visit <span class="opt">optional</span></label><input type="text" name="visit_date" placeholder="mm/dd/yyyy"></div>
-      <div class="field-item"><label>Zip code <span class="opt">optional</span></label><input type="text" name="zip_code"></div>
+      <div class="field-item"><label for="neighbors-patient_name">Patient name <span class="opt">optional</span></label><input id="neighbors-patient_name" type="text" name="patient_name"></div>
+      <div class="field-item"><label for="neighbors-clinic_location">Clinic location <span class="req">*</span></label><input id="neighbors-clinic_location" type="text" name="clinic_location" class="req-field" required></div>
+      <div class="field-item"><label for="neighbors-visit_date">Date of visit <span class="opt">optional</span></label><input id="neighbors-visit_date" type="text" name="visit_date" placeholder="mm/dd/yyyy"></div>
+      <div class="field-item"><label for="neighbors-zip_code">Zip code <span class="opt">optional</span></label><input id="neighbors-zip_code" type="text" name="zip_code"></div>
     </div>
     <div class="q-block">
-      <div class="q-label">Type of concern</div>
-      <div class="inline-row">
-        <label class="inline-opt"><input type="radio" name="concern_type" value="Illness"><span class="chk-box"></span> Illness</label>
-        <label class="inline-opt"><input type="radio" name="concern_type" value="Injury"><span class="chk-box"></span> Injury</label>
-        <label class="inline-opt"><input type="radio" name="concern_type" value="Behavioral Health"><span class="chk-box"></span> Behavioral Health</label>
-        <label class="inline-opt"><input type="radio" name="concern_type" value="Other"><span class="chk-box"></span> Other</label>
+      <div class="q-label" id="neighbors-q1-lbl">Type of concern</div>
+      <div class="inline-row" role="radiogroup" aria-labelledby="neighbors-q1-lbl">
+        <label class="inline-opt"><input type="radio" name="concern_type" value="Illness"><span class="chk-box" aria-hidden="true"></span> Illness</label>
+        <label class="inline-opt"><input type="radio" name="concern_type" value="Injury"><span class="chk-box" aria-hidden="true"></span> Injury</label>
+        <label class="inline-opt"><input type="radio" name="concern_type" value="Behavioral Health"><span class="chk-box" aria-hidden="true"></span> Behavioral Health</label>
+        <label class="inline-opt"><input type="radio" name="concern_type" value="Other"><span class="chk-box" aria-hidden="true"></span> Other</label>
       </div>
     </div>
     <div class="q-block">
-      <div class="q-label">Is this your first visit with Health-e-Neighbors?</div>
-      <div class="yn-row">
-        <label class="yn-opt"><input type="radio" name="first_visit" value="Yes"><span class="yn-box"></span> Yes</label>
-        <label class="yn-opt"><input type="radio" name="first_visit" value="No"><span class="yn-box"></span> No</label>
+      <div class="q-label" id="neighbors-q2-lbl">Is this your first visit with Health-e-Neighbors?</div>
+      <div class="yn-row" role="radiogroup" aria-labelledby="neighbors-q2-lbl">
+        <label class="yn-opt"><input type="radio" name="first_visit" value="Yes"><span class="yn-box" aria-hidden="true"></span> Yes</label>
+        <label class="yn-opt"><input type="radio" name="first_visit" value="No"><span class="yn-box" aria-hidden="true"></span> No</label>
       </div>
     </div>
 
     <div class="sec-head">Overall satisfaction</div>
     <div class="q-block">
-      <div class="q-label"><span class="q-num">1. </span>Overall, how satisfied were you with your telehealth visit?</div>
-      <div class="scale-wrap">
-        <label class="scale-opt"><input type="radio" name="q1" value="6"><div class="scale-box">&#9633;</div><div class="scale-lbl">Very Satisfied</div></label>
-        <label class="scale-opt"><input type="radio" name="q1" value="5"><div class="scale-box">&#9633;</div><div class="scale-lbl">Satisfied</div></label>
-        <label class="scale-opt"><input type="radio" name="q1" value="4"><div class="scale-box">&#9633;</div><div class="scale-lbl">Somewhat Satisfied</div></label>
-        <label class="scale-opt"><input type="radio" name="q1" value="3"><div class="scale-box">&#9633;</div><div class="scale-lbl">Somewhat Dissatisfied</div></label>
-        <label class="scale-opt"><input type="radio" name="q1" value="2"><div class="scale-box">&#9633;</div><div class="scale-lbl">Dissatisfied</div></label>
-        <label class="scale-opt"><input type="radio" name="q1" value="1"><div class="scale-box">&#9633;</div><div class="scale-lbl">Very Dissatisfied</div></label>
+      <div class="q-label" id="neighbors-q3-lbl"><span class="q-num">1. </span>Overall, how satisfied were you with your telehealth visit?</div>
+      <div class="scale-wrap" role="radiogroup" aria-labelledby="neighbors-q3-lbl">
+        <label class="scale-opt"><input type="radio" name="q1" value="6"><div class="scale-box" aria-hidden="true">&#9633;</div><div class="scale-lbl">Very Satisfied</div></label>
+        <label class="scale-opt"><input type="radio" name="q1" value="5"><div class="scale-box" aria-hidden="true">&#9633;</div><div class="scale-lbl">Satisfied</div></label>
+        <label class="scale-opt"><input type="radio" name="q1" value="4"><div class="scale-box" aria-hidden="true">&#9633;</div><div class="scale-lbl">Somewhat Satisfied</div></label>
+        <label class="scale-opt"><input type="radio" name="q1" value="3"><div class="scale-box" aria-hidden="true">&#9633;</div><div class="scale-lbl">Somewhat Dissatisfied</div></label>
+        <label class="scale-opt"><input type="radio" name="q1" value="2"><div class="scale-box" aria-hidden="true">&#9633;</div><div class="scale-lbl">Dissatisfied</div></label>
+        <label class="scale-opt"><input type="radio" name="q1" value="1"><div class="scale-box" aria-hidden="true">&#9633;</div><div class="scale-lbl">Very Dissatisfied</div></label>
       </div>
     </div>
     <div class="q-block">
-      <div class="q-label"><span class="q-num">2. </span>Did your visit resolve your health concern?</div>
-      <div class="yn-row">
-        <label class="yn-opt"><input type="radio" name="q2" value="Yes"><span class="yn-box"></span> Yes</label>
-        <label class="yn-opt"><input type="radio" name="q2" value="No"><span class="yn-box"></span> No</label>
+      <div class="q-label" id="neighbors-q4-lbl"><span class="q-num">2. </span>Did your visit resolve your health concern?</div>
+      <div class="yn-row" role="radiogroup" aria-labelledby="neighbors-q4-lbl">
+        <label class="yn-opt"><input type="radio" name="q2" value="Yes"><span class="yn-box" aria-hidden="true"></span> Yes</label>
+        <label class="yn-opt"><input type="radio" name="q2" value="No"><span class="yn-box" aria-hidden="true"></span> No</label>
       </div>
     </div>
     <div class="q-block">
-      <div class="q-label"><span class="q-num">3. </span>After your visit, did you seek additional care for the same concern?</div>
-      <div class="chk-grid chk-grid-2">
-        <label class="chk-opt"><input type="radio" name="q3" value="No - fully resolved"><span class="chk-box"></span> No &mdash; fully resolved</label>
-        <label class="chk-opt"><input type="radio" name="q3" value="Yes - Primary care"><span class="chk-box"></span> Yes &mdash; Primary care</label>
-        <label class="chk-opt"><input type="radio" name="q3" value="Yes - Urgent care"><span class="chk-box"></span> Yes &mdash; Urgent care</label>
-        <label class="chk-opt"><input type="radio" name="q3" value="Yes - Emergency room"><span class="chk-box"></span> Yes &mdash; Emergency room</label>
-        <label class="chk-opt"><input type="radio" name="q3" value="Yes - Specialist"><span class="chk-box"></span> Yes &mdash; Specialist referral</label>
+      <div class="q-label" id="neighbors-q5-lbl"><span class="q-num">3. </span>After your visit, did you seek additional care for the same concern?</div>
+      <div class="chk-grid chk-grid-2" role="radiogroup" aria-labelledby="neighbors-q5-lbl">
+        <label class="chk-opt"><input type="radio" name="q3" value="No - fully resolved"><span class="chk-box" aria-hidden="true"></span> No &mdash; fully resolved</label>
+        <label class="chk-opt"><input type="radio" name="q3" value="Yes - Primary care"><span class="chk-box" aria-hidden="true"></span> Yes &mdash; Primary care</label>
+        <label class="chk-opt"><input type="radio" name="q3" value="Yes - Urgent care"><span class="chk-box" aria-hidden="true"></span> Yes &mdash; Urgent care</label>
+        <label class="chk-opt"><input type="radio" name="q3" value="Yes - Emergency room"><span class="chk-box" aria-hidden="true"></span> Yes &mdash; Emergency room</label>
+        <label class="chk-opt"><input type="radio" name="q3" value="Yes - Specialist"><span class="chk-box" aria-hidden="true"></span> Yes &mdash; Specialist referral</label>
       </div>
     </div>
     <div class="q-block">
-      <div class="q-label"><span class="q-num">4. </span>Would you recommend Health-e-Neighbors to a friend or family member?</div>
-      <div class="yn-row">
-        <label class="yn-opt"><input type="radio" name="q4" value="Yes"><span class="yn-box"></span> Yes</label>
-        <label class="yn-opt"><input type="radio" name="q4" value="No"><span class="yn-box"></span> No</label>
+      <div class="q-label" id="neighbors-q6-lbl"><span class="q-num">4. </span>Would you recommend Health-e-Neighbors to a friend or family member?</div>
+      <div class="yn-row" role="radiogroup" aria-labelledby="neighbors-q6-lbl">
+        <label class="yn-opt"><input type="radio" name="q4" value="Yes"><span class="yn-box" aria-hidden="true"></span> Yes</label>
+        <label class="yn-opt"><input type="radio" name="q4" value="No"><span class="yn-box" aria-hidden="true"></span> No</label>
       </div>
     </div>
     <div class="q-block">
-      <div class="q-label"><span class="q-num">5. </span>Do you feel Health-e-Neighbors benefits your community?</div>
-      <div class="yn-row">
-        <label class="yn-opt"><input type="radio" name="q5" value="Yes"><span class="yn-box"></span> Yes</label>
-        <label class="yn-opt"><input type="radio" name="q5" value="No"><span class="yn-box"></span> No</label>
+      <div class="q-label" id="neighbors-q7-lbl"><span class="q-num">5. </span>Do you feel Health-e-Neighbors benefits your community?</div>
+      <div class="yn-row" role="radiogroup" aria-labelledby="neighbors-q7-lbl">
+        <label class="yn-opt"><input type="radio" name="q5" value="Yes"><span class="yn-box" aria-hidden="true"></span> Yes</label>
+        <label class="yn-opt"><input type="radio" name="q5" value="No"><span class="yn-box" aria-hidden="true"></span> No</label>
       </div>
     </div>
     <div class="q-block">
-      <div class="q-label"><span class="q-num">6. </span>How would you rate quality of care compared to another healthcare facility?</div>
-      <div class="inline-row">
-        <label class="inline-opt"><input type="radio" name="q6" value="Better"><span class="chk-box"></span> Better</label>
-        <label class="inline-opt"><input type="radio" name="q6" value="About the same"><span class="chk-box"></span> About the same</label>
-        <label class="inline-opt"><input type="radio" name="q6" value="Not as good"><span class="chk-box"></span> Not as good</label>
+      <div class="q-label" id="neighbors-q8-lbl"><span class="q-num">6. </span>How would you rate quality of care compared to another healthcare facility?</div>
+      <div class="inline-row" role="radiogroup" aria-labelledby="neighbors-q8-lbl">
+        <label class="inline-opt"><input type="radio" name="q6" value="Better"><span class="chk-box" aria-hidden="true"></span> Better</label>
+        <label class="inline-opt"><input type="radio" name="q6" value="About the same"><span class="chk-box" aria-hidden="true"></span> About the same</label>
+        <label class="inline-opt"><input type="radio" name="q6" value="Not as good"><span class="chk-box" aria-hidden="true"></span> Not as good</label>
       </div>
     </div>
     <div class="q-block">
-      <div class="q-label"><span class="q-num">7. </span>Did you feel well-informed about the telehealth process before your visit?</div>
-      <div class="yn-row">
-        <label class="yn-opt"><input type="radio" name="q7" value="Yes"><span class="yn-box"></span> Yes</label>
-        <label class="yn-opt"><input type="radio" name="q7" value="No"><span class="yn-box"></span> No</label>
+      <div class="q-label" id="neighbors-q9-lbl"><span class="q-num">7. </span>Did you feel well-informed about the telehealth process before your visit?</div>
+      <div class="yn-row" role="radiogroup" aria-labelledby="neighbors-q9-lbl">
+        <label class="yn-opt"><input type="radio" name="q7" value="Yes"><span class="yn-box" aria-hidden="true"></span> Yes</label>
+        <label class="yn-opt"><input type="radio" name="q7" value="No"><span class="yn-box" aria-hidden="true"></span> No</label>
       </div>
     </div>
     <div class="q-block">
-      <div class="q-label"><span class="q-num">8. </span>Did you receive any follow-up communication after your visit?</div>
-      <div class="yn-row">
-        <label class="yn-opt"><input type="radio" name="q8" value="Yes"><span class="yn-box"></span> Yes</label>
-        <label class="yn-opt"><input type="radio" name="q8" value="No"><span class="yn-box"></span> No</label>
+      <div class="q-label" id="neighbors-q10-lbl"><span class="q-num">8. </span>Did you receive any follow-up communication after your visit?</div>
+      <div class="yn-row" role="radiogroup" aria-labelledby="neighbors-q10-lbl">
+        <label class="yn-opt"><input type="radio" name="q8" value="Yes"><span class="yn-box" aria-hidden="true"></span> Yes</label>
+        <label class="yn-opt"><input type="radio" name="q8" value="No"><span class="yn-box" aria-hidden="true"></span> No</label>
       </div>
     </div>
 
     <div class="sec-head">Convenience &amp; access</div>
     <div class="q-block">
-      <div class="q-label"><span class="q-num">9. </span>Were you able to return to your normal activities after your visit?</div>
-      <div class="yn-row">
-        <label class="yn-opt"><input type="radio" name="q9" value="Yes"><span class="yn-box"></span> Yes</label>
-        <label class="yn-opt"><input type="radio" name="q9" value="No"><span class="yn-box"></span> No</label>
+      <div class="q-label" id="neighbors-q11-lbl"><span class="q-num">9. </span>Were you able to return to your normal activities after your visit?</div>
+      <div class="yn-row" role="radiogroup" aria-labelledby="neighbors-q11-lbl">
+        <label class="yn-opt"><input type="radio" name="q9" value="Yes"><span class="yn-box" aria-hidden="true"></span> Yes</label>
+        <label class="yn-opt"><input type="radio" name="q9" value="No"><span class="yn-box" aria-hidden="true"></span> No</label>
       </div>
     </div>
     <div class="q-block">
-      <div class="q-label"><span class="q-num">10. </span>Did your Health-e-Neighbors visit help you avoid a longer trip to another provider?</div>
-      <div class="yn-row">
-        <label class="yn-opt"><input type="radio" name="q10" value="Yes"><span class="yn-box"></span> Yes</label>
-        <label class="yn-opt"><input type="radio" name="q10" value="No"><span class="yn-box"></span> No</label>
+      <div class="q-label" id="neighbors-q12-lbl"><span class="q-num">10. </span>Did your Health-e-Neighbors visit help you avoid a longer trip to another provider?</div>
+      <div class="yn-row" role="radiogroup" aria-labelledby="neighbors-q12-lbl">
+        <label class="yn-opt"><input type="radio" name="q10" value="Yes"><span class="yn-box" aria-hidden="true"></span> Yes</label>
+        <label class="yn-opt"><input type="radio" name="q10" value="No"><span class="yn-box" aria-hidden="true"></span> No</label>
       </div>
     </div>
     <div class="q-block">
-      <div class="q-label"><span class="q-num">11. </span>How far would you have traveled for care without Health-e-Neighbors?</div>
-      <div class="banded">
-        <label class="chk-opt"><input type="radio" name="q11" value="Less than 10 miles"><span class="chk-box"></span> Less than 10 miles</label>
-        <label class="chk-opt"><input type="radio" name="q11" value="10-30 miles"><span class="chk-box"></span> 10&ndash;30 miles</label>
-        <label class="chk-opt"><input type="radio" name="q11" value="30-60 miles"><span class="chk-box"></span> 30&ndash;60 miles</label>
-        <label class="chk-opt"><input type="radio" name="q11" value="60+ miles"><span class="chk-box"></span> 60+ miles</label>
+      <div class="q-label" id="neighbors-q13-lbl"><span class="q-num">11. </span>How far would you have traveled for care without Health-e-Neighbors?</div>
+      <div class="banded" role="radiogroup" aria-labelledby="neighbors-q13-lbl">
+        <label class="chk-opt"><input type="radio" name="q11" value="Less than 10 miles"><span class="chk-box" aria-hidden="true"></span> Less than 10 miles</label>
+        <label class="chk-opt"><input type="radio" name="q11" value="10-30 miles"><span class="chk-box" aria-hidden="true"></span> 10&ndash;30 miles</label>
+        <label class="chk-opt"><input type="radio" name="q11" value="30-60 miles"><span class="chk-box" aria-hidden="true"></span> 30&ndash;60 miles</label>
+        <label class="chk-opt"><input type="radio" name="q11" value="60+ miles"><span class="chk-box" aria-hidden="true"></span> 60+ miles</label>
       </div>
     </div>
     <div class="q-block">
-      <div class="q-label"><span class="q-num">12. </span>How much time did Health-e-Neighbors save you?</div>
-      <div class="banded">
-        <label class="chk-opt"><input type="radio" name="q12" value="Less than 30 min"><span class="chk-box"></span> Less than 30 min</label>
-        <label class="chk-opt"><input type="radio" name="q12" value="30-60 min"><span class="chk-box"></span> 30&ndash;60 min</label>
-        <label class="chk-opt"><input type="radio" name="q12" value="1-2 hours"><span class="chk-box"></span> 1&ndash;2 hours</label>
-        <label class="chk-opt"><input type="radio" name="q12" value="More than 2 hours"><span class="chk-box"></span> More than 2 hours</label>
+      <div class="q-label" id="neighbors-q14-lbl"><span class="q-num">12. </span>How much time did Health-e-Neighbors save you?</div>
+      <div class="banded" role="radiogroup" aria-labelledby="neighbors-q14-lbl">
+        <label class="chk-opt"><input type="radio" name="q12" value="Less than 30 min"><span class="chk-box" aria-hidden="true"></span> Less than 30 min</label>
+        <label class="chk-opt"><input type="radio" name="q12" value="30-60 min"><span class="chk-box" aria-hidden="true"></span> 30&ndash;60 min</label>
+        <label class="chk-opt"><input type="radio" name="q12" value="1-2 hours"><span class="chk-box" aria-hidden="true"></span> 1&ndash;2 hours</label>
+        <label class="chk-opt"><input type="radio" name="q12" value="More than 2 hours"><span class="chk-box" aria-hidden="true"></span> More than 2 hours</label>
       </div>
     </div>
     <div class="q-block">
-      <div class="q-label"><span class="q-num">13. </span>If Health-e-Neighbors had not been available, what would you have done? (Check all that apply)</div>
-      <div class="chk-grid chk-grid-3">
-        <label class="chk-opt"><input type="checkbox" name="q13" value="Stayed home / waited"><span class="chk-box"></span> Stayed home / waited</label>
-        <label class="chk-opt"><input type="checkbox" name="q13" value="Gone to regular doctor"><span class="chk-box"></span> Gone to regular doctor</label>
-        <label class="chk-opt"><input type="checkbox" name="q13" value="Gone to urgent care"><span class="chk-box"></span> Gone to urgent care</label>
-        <label class="chk-opt"><input type="checkbox" name="q13" value="Gone to the ER"><span class="chk-box"></span> Gone to the ER</label>
-        <label class="chk-opt"><input type="checkbox" name="q13" value="Wouldn't seek care"><span class="chk-box"></span> Wouldn't seek care</label>
-        <label class="chk-opt"><input type="checkbox" name="q13_other" value="Other"><span class="chk-box"></span> Other: <input type="text" name="q13_other_text" class="write-in" style="width:80px;margin-left:5px;" placeholder=""></label>
+      <div class="q-label" id="neighbors-q15-lbl"><span class="q-num">13. </span>If Health-e-Neighbors had not been available, what would you have done? (Check all that apply)</div>
+      <div class="chk-grid chk-grid-3" role="group" aria-labelledby="neighbors-q15-lbl">
+        <label class="chk-opt"><input type="checkbox" name="q13" value="Stayed home / waited"><span class="chk-box" aria-hidden="true"></span> Stayed home / waited</label>
+        <label class="chk-opt"><input type="checkbox" name="q13" value="Gone to regular doctor"><span class="chk-box" aria-hidden="true"></span> Gone to regular doctor</label>
+        <label class="chk-opt"><input type="checkbox" name="q13" value="Gone to urgent care"><span class="chk-box" aria-hidden="true"></span> Gone to urgent care</label>
+        <label class="chk-opt"><input type="checkbox" name="q13" value="Gone to the ER"><span class="chk-box" aria-hidden="true"></span> Gone to the ER</label>
+        <label class="chk-opt"><input type="checkbox" name="q13" value="Wouldn't seek care"><span class="chk-box" aria-hidden="true"></span> Wouldn't seek care</label>
+        <label class="chk-opt"><input type="checkbox" name="q13_other" value="Other"><span class="chk-box" aria-hidden="true"></span> Other: <input type="text" name="q13_other_text" class="write-in" aria-label="Other, please specify" style="width:80px;margin-left:5px;" placeholder=""></label>
       </div>
     </div>
 
     <div class="sec-head">Healthcare background</div>
     <div class="q-block">
-      <div class="q-label"><span class="q-num">14. </span>Do you have a regular healthcare provider for routine visits?</div>
-      <div class="yn-row">
-        <label class="yn-opt"><input type="radio" name="q14" value="Yes"><span class="yn-box"></span> Yes</label>
-        <label class="yn-opt"><input type="radio" name="q14" value="No"><span class="yn-box"></span> No</label>
+      <div class="q-label" id="neighbors-q16-lbl"><span class="q-num">14. </span>Do you have a regular healthcare provider for routine visits?</div>
+      <div class="yn-row" role="radiogroup" aria-labelledby="neighbors-q16-lbl">
+        <label class="yn-opt"><input type="radio" name="q14" value="Yes"><span class="yn-box" aria-hidden="true"></span> Yes</label>
+        <label class="yn-opt"><input type="radio" name="q14" value="No"><span class="yn-box" aria-hidden="true"></span> No</label>
       </div>
     </div>
     <div class="q-block">
-      <div class="q-label"><span class="q-num">15. </span>How do you typically pay for medical services? (Check all that apply)</div>
-      <div class="chk-grid chk-grid-3">
-        <label class="chk-opt"><input type="checkbox" name="q15" value="Self-pay"><span class="chk-box"></span> Self-pay</label>
-        <label class="chk-opt"><input type="checkbox" name="q15" value="Private Insurance"><span class="chk-box"></span> Private Insurance</label>
-        <label class="chk-opt"><input type="checkbox" name="q15" value="Medicaid"><span class="chk-box"></span> Medicaid</label>
-        <label class="chk-opt"><input type="checkbox" name="q15" value="Medicare"><span class="chk-box"></span> Medicare</label>
-        <label class="chk-opt"><input type="checkbox" name="q15" value="Unable to pay"><span class="chk-box"></span> Unable to pay</label>
-        <label class="chk-opt"><input type="checkbox" name="q15_other" value="Other"><span class="chk-box"></span> Other: <input type="text" name="q15_other_text" class="write-in" style="width:80px;margin-left:5px;" placeholder=""></label>
+      <div class="q-label" id="neighbors-q17-lbl"><span class="q-num">15. </span>How do you typically pay for medical services? (Check all that apply)</div>
+      <div class="chk-grid chk-grid-3" role="group" aria-labelledby="neighbors-q17-lbl">
+        <label class="chk-opt"><input type="checkbox" name="q15" value="Self-pay"><span class="chk-box" aria-hidden="true"></span> Self-pay</label>
+        <label class="chk-opt"><input type="checkbox" name="q15" value="Private Insurance"><span class="chk-box" aria-hidden="true"></span> Private Insurance</label>
+        <label class="chk-opt"><input type="checkbox" name="q15" value="Medicaid"><span class="chk-box" aria-hidden="true"></span> Medicaid</label>
+        <label class="chk-opt"><input type="checkbox" name="q15" value="Medicare"><span class="chk-box" aria-hidden="true"></span> Medicare</label>
+        <label class="chk-opt"><input type="checkbox" name="q15" value="Unable to pay"><span class="chk-box" aria-hidden="true"></span> Unable to pay</label>
+        <label class="chk-opt"><input type="checkbox" name="q15_other" value="Other"><span class="chk-box" aria-hidden="true"></span> Other: <input type="text" name="q15_other_text" class="write-in" aria-label="Other, please specify" style="width:80px;margin-left:5px;" placeholder=""></label>
       </div>
     </div>
 
     <div class="sec-head">How did you hear about us?</div>
     <div class="q-block">
-      <div class="q-label"><span class="q-num">16. </span>How did you find out about Health-e-Neighbors? (Check all that apply)</div>
-      <div class="chk-grid chk-grid-3">
-        <label class="chk-opt"><input type="checkbox" name="q16" value="Word of mouth"><span class="chk-box"></span> Word of mouth</label>
-        <label class="chk-opt"><input type="checkbox" name="q16" value="Community outreach"><span class="chk-box"></span> Community outreach</label>
-        <label class="chk-opt"><input type="checkbox" name="q16" value="Doctor or provider"><span class="chk-box"></span> Doctor or provider</label>
-        <label class="chk-opt"><input type="checkbox" name="q16" value="Flyer or poster"><span class="chk-box"></span> Flyer or poster</label>
-        <label class="chk-opt"><input type="checkbox" name="q16" value="Social media"><span class="chk-box"></span> Social media</label>
-        <label class="chk-opt"><input type="checkbox" name="q16_other" value="Other"><span class="chk-box"></span> Other: <input type="text" name="q16_other_text" class="write-in" style="width:80px;margin-left:5px;" placeholder=""></label>
+      <div class="q-label" id="neighbors-q18-lbl"><span class="q-num">16. </span>How did you find out about Health-e-Neighbors? (Check all that apply)</div>
+      <div class="chk-grid chk-grid-3" role="group" aria-labelledby="neighbors-q18-lbl">
+        <label class="chk-opt"><input type="checkbox" name="q16" value="Word of mouth"><span class="chk-box" aria-hidden="true"></span> Word of mouth</label>
+        <label class="chk-opt"><input type="checkbox" name="q16" value="Community outreach"><span class="chk-box" aria-hidden="true"></span> Community outreach</label>
+        <label class="chk-opt"><input type="checkbox" name="q16" value="Doctor or provider"><span class="chk-box" aria-hidden="true"></span> Doctor or provider</label>
+        <label class="chk-opt"><input type="checkbox" name="q16" value="Flyer or poster"><span class="chk-box" aria-hidden="true"></span> Flyer or poster</label>
+        <label class="chk-opt"><input type="checkbox" name="q16" value="Social media"><span class="chk-box" aria-hidden="true"></span> Social media</label>
+        <label class="chk-opt"><input type="checkbox" name="q16_other" value="Other"><span class="chk-box" aria-hidden="true"></span> Other: <input type="text" name="q16_other_text" class="write-in" aria-label="Other, please specify" style="width:80px;margin-left:5px;" placeholder=""></label>
       </div>
     </div>
 
     <div class="sec-head">Your care experience</div>
     <div class="q-block">
-      <div class="q-label"><span class="q-num">17. </span>How would you rate your relationship with your provider during this visit?</div>
-      <div class="scale-wrap">
-        <label class="scale-opt"><input type="radio" name="q17" value="Excellent"><div class="scale-box">☐</div><div class="scale-lbl">Excellent</div></label>
-        <label class="scale-opt"><input type="radio" name="q17" value="Very Good"><div class="scale-box">☐</div><div class="scale-lbl">Very Good</div></label>
-        <label class="scale-opt"><input type="radio" name="q17" value="Good"><div class="scale-box">☐</div><div class="scale-lbl">Good</div></label>
-        <label class="scale-opt"><input type="radio" name="q17" value="Fair"><div class="scale-box">☐</div><div class="scale-lbl">Fair</div></label>
-        <label class="scale-opt"><input type="radio" name="q17" value="Poor"><div class="scale-box">☐</div><div class="scale-lbl">Poor</div></label>
+      <div class="q-label" id="neighbors-q19-lbl"><span class="q-num">17. </span>How would you rate your relationship with your provider during this visit?</div>
+      <div class="scale-wrap" role="radiogroup" aria-labelledby="neighbors-q19-lbl">
+        <label class="scale-opt"><input type="radio" name="q17" value="Excellent"><div class="scale-box" aria-hidden="true">☐</div><div class="scale-lbl">Excellent</div></label>
+        <label class="scale-opt"><input type="radio" name="q17" value="Very Good"><div class="scale-box" aria-hidden="true">☐</div><div class="scale-lbl">Very Good</div></label>
+        <label class="scale-opt"><input type="radio" name="q17" value="Good"><div class="scale-box" aria-hidden="true">☐</div><div class="scale-lbl">Good</div></label>
+        <label class="scale-opt"><input type="radio" name="q17" value="Fair"><div class="scale-box" aria-hidden="true">☐</div><div class="scale-lbl">Fair</div></label>
+        <label class="scale-opt"><input type="radio" name="q17" value="Poor"><div class="scale-box" aria-hidden="true">☐</div><div class="scale-lbl">Poor</div></label>
       </div>
     </div>
     <div class="q-block">
-      <div class="q-label"><span class="q-num">18. </span>How easy was it to schedule and access this telehealth visit?</div>
-      <div class="scale-wrap">
-        <label class="scale-opt"><input type="radio" name="q18" value="Very Easy"><div class="scale-box">☐</div><div class="scale-lbl">Very Easy</div></label>
-        <label class="scale-opt"><input type="radio" name="q18" value="Easy"><div class="scale-box">☐</div><div class="scale-lbl">Easy</div></label>
-        <label class="scale-opt"><input type="radio" name="q18" value="Neutral"><div class="scale-box">☐</div><div class="scale-lbl">Neutral</div></label>
-        <label class="scale-opt"><input type="radio" name="q18" value="Difficult"><div class="scale-box">☐</div><div class="scale-lbl">Difficult</div></label>
-        <label class="scale-opt"><input type="radio" name="q18" value="Very Difficult"><div class="scale-box">☐</div><div class="scale-lbl">Very Difficult</div></label>
+      <div class="q-label" id="neighbors-q20-lbl"><span class="q-num">18. </span>How easy was it to schedule and access this telehealth visit?</div>
+      <div class="scale-wrap" role="radiogroup" aria-labelledby="neighbors-q20-lbl">
+        <label class="scale-opt"><input type="radio" name="q18" value="Very Easy"><div class="scale-box" aria-hidden="true">☐</div><div class="scale-lbl">Very Easy</div></label>
+        <label class="scale-opt"><input type="radio" name="q18" value="Easy"><div class="scale-box" aria-hidden="true">☐</div><div class="scale-lbl">Easy</div></label>
+        <label class="scale-opt"><input type="radio" name="q18" value="Neutral"><div class="scale-box" aria-hidden="true">☐</div><div class="scale-lbl">Neutral</div></label>
+        <label class="scale-opt"><input type="radio" name="q18" value="Difficult"><div class="scale-box" aria-hidden="true">☐</div><div class="scale-lbl">Difficult</div></label>
+        <label class="scale-opt"><input type="radio" name="q18" value="Very Difficult"><div class="scale-box" aria-hidden="true">☐</div><div class="scale-lbl">Very Difficult</div></label>
       </div>
     </div>
     <div class="q-block">
-      <div class="q-label"><span class="q-num">19. </span>Compared to before your visit, how do you feel now?</div>
-      <div class="scale-wrap">
-        <label class="scale-opt"><input type="radio" name="q19" value="Much better"><div class="scale-box">☐</div><div class="scale-lbl">Much Better</div></label>
-        <label class="scale-opt"><input type="radio" name="q19" value="Somewhat better"><div class="scale-box">☐</div><div class="scale-lbl">Somewhat Better</div></label>
-        <label class="scale-opt"><input type="radio" name="q19" value="About the same"><div class="scale-box">☐</div><div class="scale-lbl">About the Same</div></label>
-        <label class="scale-opt"><input type="radio" name="q19" value="Somewhat worse"><div class="scale-box">☐</div><div class="scale-lbl">Somewhat Worse</div></label>
-        <label class="scale-opt"><input type="radio" name="q19" value="Much worse"><div class="scale-box">☐</div><div class="scale-lbl">Much Worse</div></label>
+      <div class="q-label" id="neighbors-q21-lbl"><span class="q-num">19. </span>Compared to before your visit, how do you feel now?</div>
+      <div class="scale-wrap" role="radiogroup" aria-labelledby="neighbors-q21-lbl">
+        <label class="scale-opt"><input type="radio" name="q19" value="Much better"><div class="scale-box" aria-hidden="true">☐</div><div class="scale-lbl">Much Better</div></label>
+        <label class="scale-opt"><input type="radio" name="q19" value="Somewhat better"><div class="scale-box" aria-hidden="true">☐</div><div class="scale-lbl">Somewhat Better</div></label>
+        <label class="scale-opt"><input type="radio" name="q19" value="About the same"><div class="scale-box" aria-hidden="true">☐</div><div class="scale-lbl">About the Same</div></label>
+        <label class="scale-opt"><input type="radio" name="q19" value="Somewhat worse"><div class="scale-box" aria-hidden="true">☐</div><div class="scale-lbl">Somewhat Worse</div></label>
+        <label class="scale-opt"><input type="radio" name="q19" value="Much worse"><div class="scale-box" aria-hidden="true">☐</div><div class="scale-lbl">Much Worse</div></label>
       </div>
     </div>
     <div class="q-block">
-      <div class="q-label"><span class="q-num">20. </span>How long was it from when you first reached out about this concern until you were seen?</div>
-      <div class="banded">
-        <label class="chk-opt"><input type="radio" name="q20" value="Same day"><span class="chk-box"></span> Same day</label>
-        <label class="chk-opt"><input type="radio" name="q20" value="1-2 days"><span class="chk-box"></span> 1–2 days</label>
-        <label class="chk-opt"><input type="radio" name="q20" value="3-4 days"><span class="chk-box"></span> 3–4 days</label>
-        <label class="chk-opt"><input type="radio" name="q20" value="5+ days"><span class="chk-box"></span> 5+ days</label>
-        <label class="chk-opt"><input type="radio" name="q20" value="Not sure"><span class="chk-box"></span> Not sure</label>
+      <div class="q-label" id="neighbors-q22-lbl"><span class="q-num">20. </span>How long was it from when you first reached out about this concern until you were seen?</div>
+      <div class="banded" role="radiogroup" aria-labelledby="neighbors-q22-lbl">
+        <label class="chk-opt"><input type="radio" name="q20" value="Same day"><span class="chk-box" aria-hidden="true"></span> Same day</label>
+        <label class="chk-opt"><input type="radio" name="q20" value="1-2 days"><span class="chk-box" aria-hidden="true"></span> 1–2 days</label>
+        <label class="chk-opt"><input type="radio" name="q20" value="3-4 days"><span class="chk-box" aria-hidden="true"></span> 3–4 days</label>
+        <label class="chk-opt"><input type="radio" name="q20" value="5+ days"><span class="chk-box" aria-hidden="true"></span> 5+ days</label>
+        <label class="chk-opt"><input type="radio" name="q20" value="Not sure"><span class="chk-box" aria-hidden="true"></span> Not sure</label>
       </div>
     </div>
 
     <div class="sec-head">Comments &amp; suggestions</div>
     <div class="q-block">
-      <textarea class="comments-box" name="comments" placeholder="Please share any additional thoughts or feedback..."></textarea>
+      <textarea class="comments-box" aria-label="Comments and suggestions" name="comments" placeholder="Please share any additional thoughts or feedback..."></textarea>
     </div>
 
     <button type="submit" class="submit-btn">Submit survey</button>
@@ -1050,6 +1058,7 @@ function showTab(name) {
   });
   document.querySelectorAll('.tab-btn').forEach((b, i) => {
     b.classList.toggle('active', ['adult','parent','neighbors'][i] === name);
+    b.setAttribute('aria-pressed', ['adult','parent','neighbors'][i] === name ? 'true' : 'false');
   });
 }
 
@@ -1114,7 +1123,10 @@ async function submitSurvey(e, type) {
   }
 
   form.style.display = 'none';
-  document.getElementById(type + '-success').style.display = 'block';
+  const done = document.getElementById(type + '-success');
+  done.style.display = 'block';
+  done.setAttribute('tabindex', '-1');
+  done.focus();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 </script>
